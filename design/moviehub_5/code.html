@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+
+<html class="dark" dir="rtl" lang="fa"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>موی‌هاب | ورود و ثبت‌نام</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=beVietnamPro:wght@100..900&amp;display=swap" rel="stylesheet"/>
+<style>
+        @font-face {
+            font-family: 'beVietnamPro';
+            src: url('https://fonts.gstatic.com/s/bevietnampro/v11/q5uXv6YmU2elXvS_S1E7_N9zZ290.woff2') format('woff2');
+        }
+
+        body {
+            font-family: 'beVietnamPro', sans-serif;
+            background-color: #0a0f12; /* surface-container-lowest as per config */
+            overflow-x: hidden;
+        }
+
+        .glass-card {
+            background: rgba(15, 20, 23, 0.8); /* surface-dim */
+            backdrop-filter: blur(16px);
+            border: 1px solid rgba(133, 147, 151, 0.1); /* outline */
+        }
+
+        .glow-cyan:focus-within {
+            box-shadow: 0 0 15px rgba(47, 217, 244, 0.3);
+            border-color: #2fd9f4;
+        }
+
+        .gradient-btn {
+            background: linear-gradient(135deg, #7c03d3 0%, #22d3ee 100%);
+            transition: all 0.3s ease;
+        }
+
+        .gradient-btn:hover {
+            filter: brightness(1.1);
+            transform: translateY(-1px);
+            box-shadow: 0 4px 20px rgba(124, 3, 211, 0.4);
+        }
+
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+
+        /* Perspective for subtle 3D hover effects */
+        .auth-container {
+            perspective: 1000px;
+        }
+
+        .animate-float {
+            animation: float 6s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-container-lowest": "#0a0f12",
+                        "surface-bright": "#353a3d",
+                        "on-tertiary": "#283044",
+                        "tertiary-fixed": "#dae2fd",
+                        "secondary-fixed": "#f0dbff",
+                        "error-container": "#93000a",
+                        "primary-fixed-dim": "#2fd9f4",
+                        "on-secondary-fixed-variant": "#6800b4",
+                        "on-tertiary-fixed-variant": "#3f465c",
+                        "on-secondary-container": "#dfbcff",
+                        "surface": "#0f1417",
+                        "outline": "#859397",
+                        "inverse-on-surface": "#2c3134",
+                        "on-secondary": "#490080",
+                        "surface-container-highest": "#313539",
+                        "surface-variant": "#313539",
+                        "on-primary-fixed-variant": "#004e5a",
+                        "surface-tint": "#2fd9f4",
+                        "primary-container": "#22d3ee",
+                        "on-error-container": "#ffdad6",
+                        "on-primary-container": "#005763",
+                        "on-primary-fixed": "#001f25",
+                        "primary": "#8aebff",
+                        "on-primary": "#00363e",
+                        "secondary": "#ddb8ff",
+                        "outline-variant": "#3c494c",
+                        "on-background": "#dfe3e7",
+                        "on-error": "#690005",
+                        "tertiary-fixed-dim": "#bec6e0",
+                        "tertiary": "#d5dcf6",
+                        "on-tertiary-container": "#474e64",
+                        "surface-container-low": "#171c1f",
+                        "surface-container-high": "#262b2e",
+                        "on-surface": "#dfe3e7",
+                        "surface-dim": "#0f1417",
+                        "tertiary-container": "#b9c0da",
+                        "primary-fixed": "#a2eeff",
+                        "inverse-primary": "#006877",
+                        "secondary-fixed-dim": "#ddb8ff",
+                        "surface-container": "#1b2023",
+                        "background": "#0f1417",
+                        "secondary-container": "#7c03d3",
+                        "error": "#ffb4ab",
+                        "inverse-surface": "#dfe3e7",
+                        "on-secondary-fixed": "#2c0051",
+                        "on-tertiary-fixed": "#131b2e",
+                        "on-surface-variant": "#bbc9cd"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "md": "1.5rem",
+                        "gutter": "24px",
+                        "xs": "0.5rem",
+                        "base": "4px",
+                        "sm": "1rem",
+                        "container-max": "1280px",
+                        "lg": "2.5rem",
+                        "xl": "4rem"
+                    },
+                    "fontFamily": {
+                        "headline-xl": ["beVietnamPro"],
+                        "label-sm": ["beVietnamPro"],
+                        "body-lg": ["beVietnamPro"],
+                        "title-md": ["beVietnamPro"],
+                        "headline-lg-mobile": ["beVietnamPro"],
+                        "body-md": ["beVietnamPro"],
+                        "headline-lg": ["beVietnamPro"]
+                    },
+                    "fontSize": {
+                        "headline-xl": ["40px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "800"}],
+                        "label-sm": ["14px", {"lineHeight": "20px", "fontWeight": "500"}],
+                        "body-lg": ["18px", {"lineHeight": "30px", "fontWeight": "400"}],
+                        "title-md": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                        "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "700"}],
+                        "body-md": ["16px", {"lineHeight": "26px", "fontWeight": "400"}],
+                        "headline-lg": ["32px", {"lineHeight": "44px", "fontWeight": "700"}]
+                    }
+                },
+            },
+        }
+    </script>
+</head>
+<body class="bg-surface-container-lowest text-on-surface min-h-screen flex items-center justify-center relative overflow-hidden">
+<!-- Ambient Background Decoration -->
+<div class="absolute top-[-10%] right-[-10%] w-[500px] h-[500px] bg-secondary-container/20 blur-[120px] rounded-full pointer-events-none"></div>
+<div class="absolute bottom-[-10%] left-[-10%] w-[400px] h-[400px] bg-primary-container/10 blur-[100px] rounded-full pointer-events-none"></div>
+<main class="w-full max-w-md px-gutter relative z-10 auth-container">
+<!-- Logo Section -->
+<div class="text-center mb-8 animate-float">
+<h1 class="font-headline-lg text-headline-lg font-black bg-gradient-to-r from-secondary-container to-primary-container bg-clip-text text-transparent inline-block">
+                موی‌هاب
+            </h1>
+<p class="font-label-sm text-label-sm text-on-surface-variant mt-2">شبکه اجتماعی سینمادوستان</p>
+</div>
+<!-- Auth Card -->
+<div class="glass-card rounded-xl p-8 shadow-2xl overflow-hidden">
+<!-- Tabs -->
+<div class="flex border-b border-outline-variant/20 mb-8">
+<button class="flex-1 pb-4 font-title-md text-title-md text-primary border-b-2 border-primary-container transition-all" id="tab-signin" onclick="switchTab('signin')">
+                    ورود
+                </button>
+<button class="flex-1 pb-4 font-title-md text-title-md text-on-surface-variant hover:text-primary transition-all" id="tab-signup" onclick="switchTab('signup')">
+                    ثبت‌نام
+                </button>
+</div>
+<!-- Form Content -->
+<form class="space-y-6" id="auth-form" onsubmit="event.preventDefault();">
+<!-- Username (Hidden for Sign In) -->
+<div class="hidden space-y-2 opacity-0 transition-all duration-300 transform translate-y-2" id="username-field">
+<label class="block font-label-sm text-label-sm text-on-surface-variant px-1">نام کاربری</label>
+<div class="relative glow-cyan transition-all rounded-lg border border-outline-variant bg-surface-container-low px-4 py-3 flex items-center gap-3">
+<span class="material-symbols-outlined text-on-surface-variant">person</span>
+<input class="bg-transparent border-none outline-none focus:ring-0 w-full text-on-surface font-body-md text-body-md placeholder:text-outline/50 ltr" placeholder="username" type="text"/>
+</div>
+</div>
+<!-- Email -->
+<div class="space-y-2">
+<label class="block font-label-sm text-label-sm text-on-surface-variant px-1">ایمیل</label>
+<div class="relative glow-cyan transition-all rounded-lg border border-outline-variant bg-surface-container-low px-4 py-3 flex items-center gap-3">
+<span class="material-symbols-outlined text-on-surface-variant">mail</span>
+<input class="bg-transparent border-none outline-none focus:ring-0 w-full text-on-surface font-body-md text-body-md placeholder:text-outline/50 ltr" placeholder="email@example.com" type="email"/>
+</div>
+</div>
+<!-- Password -->
+<div class="space-y-2">
+<div class="flex justify-between items-center">
+<label class="block font-label-sm text-label-sm text-on-surface-variant px-1">رمز عبور</label>
+<a class="text-[12px] text-primary hover:underline decoration-primary" href="#">فراموشی رمز؟</a>
+</div>
+<div class="relative glow-cyan transition-all rounded-lg border border-outline-variant bg-surface-container-low px-4 py-3 flex items-center gap-3">
+<span class="material-symbols-outlined text-on-surface-variant">lock</span>
+<input class="bg-transparent border-none outline-none focus:ring-0 w-full text-on-surface font-body-md text-body-md placeholder:text-outline/50 ltr" placeholder="••••••••" type="password"/>
+<button class="material-symbols-outlined text-on-surface-variant hover:text-primary" type="button">visibility</button>
+</div>
+</div>
+<!-- Remember Me (Sign In Only) -->
+<div class="flex items-center gap-2 px-1" id="remember-me">
+<input class="w-4 h-4 rounded border-outline-variant bg-surface-container-low text-primary-container focus:ring-primary-container" type="checkbox"/>
+<label class="font-label-sm text-label-sm text-on-surface-variant">مرا به خاطر بسپار</label>
+</div>
+<!-- Submit Button -->
+<button class="gradient-btn w-full py-4 rounded-xl font-title-md text-title-md text-on-primary-fixed font-bold mt-4" type="submit">
+                    ادامه
+                </button>
+</form>
+<!-- Social Login -->
+<div class="mt-8 space-y-6">
+<div class="relative flex items-center">
+<div class="flex-grow border-t border-outline-variant/20"></div>
+<span class="flex-shrink mx-4 font-label-sm text-label-sm text-on-surface-variant">یا ادامه با</span>
+<div class="flex-grow border-t border-outline-variant/20"></div>
+</div>
+<div class="grid grid-cols-2 gap-4">
+<button class="flex items-center justify-center gap-2 p-3 rounded-lg border border-outline-variant/20 bg-surface-container hover:bg-surface-variant/30 transition-all">
+<img alt="Google" class="w-5 h-5" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAtIeXjoE_ARWNctIDD5YIl9acbi2Z7nfTXnZEAIEZdgqw8kU_mMILAaG5z9hLV4FnolieUaAVaJeISohM9Hxik9mlYZdeKchgT9pjNWk0m1T2qJmeYVW7ri-25sEWkJawbm8Khmc9SiZ6QG-AmW4c2FflbGU9Aikfj_8vtCmp_vX_epR7c5I7MNFmzhUGL2IwQSew_2Gmm8M74MrlQo7yN_S2MmSiwFRiBGCQh9Xp8c8sgXVOF_aYhiAP74yep3RK0L7DXRCWPIRUz"/>
+<span class="font-label-sm text-label-sm">گوگل</span>
+</button>
+<button class="flex items-center justify-center gap-2 p-3 rounded-lg border border-outline-variant/20 bg-surface-container hover:bg-surface-variant/30 transition-all">
+<span class="material-symbols-outlined text-[20px]">movie</span>
+<span class="font-label-sm text-label-sm">اپل</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Footer Links -->
+<footer class="mt-8 text-center space-x-4 space-x-reverse opacity-70">
+<a class="font-label-sm text-label-sm text-on-surface-variant hover:text-primary transition-colors" href="#">قوانین</a>
+<span class="text-outline-variant">•</span>
+<a class="font-label-sm text-label-sm text-on-surface-variant hover:text-primary transition-colors" href="#">حریم خصوصی</a>
+<span class="text-outline-variant">•</span>
+<a class="font-label-sm text-label-sm text-on-surface-variant hover:text-primary transition-colors" href="#">پشتیبانی</a>
+</footer>
+</main>
+<!-- Side Image Decor (Desktop only) -->
+<div class="hidden lg:block fixed left-12 bottom-12 w-64 h-96 rounded-2xl overflow-hidden glass-card p-2 transform rotate-3 hover:rotate-0 transition-transform duration-500 shadow-2xl">
+<img class="w-full h-full object-cover rounded-xl grayscale hover:grayscale-0 transition-all duration-700" data-alt="A moody, high-contrast cinematic movie poster for a sci-fi thriller, featuring a lone figure standing before a massive glowing portal in a rain-slicked futuristic city. The lighting is dominated by neon purples and cyans reflecting off dark wet asphalt, creating a deep glassmorphic aesthetic. The atmosphere is mysterious and immersive, echoing a high-end dark-mode social UI." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAjMbWC9Nrmer0a9vrbDDjrpdIwkkMHdx3N0Fxo49YCMs6F8LFNeMl6NI55wiYQs7dv2MiVqSq19hT_EA8L3ZP8Yyfkcjav1Sv2-kYJu_LYyYuGTbO3o4bRw_C-ACEtQVw8DAJVHvifL_w5dcJm67uIJL7NhGgeW8m6jVp4w72dtSktuxeolnM-n46SPeougUNImVCo-zEf68KbO5gjZMsTdFPutPAFRcFKkJ_A-0_4mi5s1vxC7PVk63gjVisv6-Xjogd7Dy8iGama"/>
+</div>
+<script>
+        function switchTab(type) {
+            const signinBtn = document.getElementById('tab-signin');
+            const signupBtn = document.getElementById('tab-signup');
+            const usernameField = document.getElementById('username-field');
+            const rememberMe = document.getElementById('remember-me');
+
+            if (type === 'signup') {
+                signupBtn.classList.add('text-primary', 'border-b-2', 'border-primary-container');
+                signupBtn.classList.remove('text-on-surface-variant');
+                signinBtn.classList.remove('text-primary', 'border-b-2', 'border-primary-container');
+                signinBtn.classList.add('text-on-surface-variant');
+                
+                usernameField.classList.remove('hidden');
+                setTimeout(() => {
+                    usernameField.classList.remove('opacity-0', 'translate-y-2');
+                }, 10);
+                rememberMe.classList.add('hidden');
+            } else {
+                signinBtn.classList.add('text-primary', 'border-b-2', 'border-primary-container');
+                signinBtn.classList.remove('text-on-surface-variant');
+                signupBtn.classList.remove('text-primary', 'border-b-2', 'border-primary-container');
+                signupBtn.classList.add('text-on-surface-variant');
+                
+                usernameField.classList.add('opacity-0', 'translate-y-2');
+                setTimeout(() => {
+                    usernameField.classList.add('hidden');
+                }, 300);
+                rememberMe.classList.remove('hidden');
+            }
+        }
+    </script>
+</body></html>

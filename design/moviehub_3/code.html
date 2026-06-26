@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+
+<html class="dark" dir="rtl" lang="fa"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        @import url('https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@100;300;400;500;600;700;800;900&display=swap');
+        
+        body {
+            font-family: 'Be+Vietnam+Pro', sans-serif;
+            background-color: #0f1417;
+            color: #dfe3e7;
+            overflow-x: hidden;
+        }
+
+        .glass-panel {
+            background: rgba(23, 28, 31, 0.8);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .cyan-glow:hover {
+            box-shadow: 0 0 20px rgba(47, 217, 244, 0.3);
+        }
+
+        .custom-scrollbar::-webkit-scrollbar {
+            height: 4px;
+            width: 4px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: #171c1f;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #3c494c;
+            border-radius: 10px;
+        }
+
+        .thread-line {
+            position: absolute;
+            right: -20px;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: rgba(133, 147, 151, 0.2);
+        }
+
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-container-lowest": "#0a0f12",
+                        "surface-bright": "#353a3d",
+                        "on-tertiary": "#283044",
+                        "tertiary-fixed": "#dae2fd",
+                        "secondary-fixed": "#f0dbff",
+                        "error-container": "#93000a",
+                        "primary-fixed-dim": "#2fd9f4",
+                        "on-secondary-fixed-variant": "#6800b4",
+                        "on-tertiary-fixed-variant": "#3f465c",
+                        "on-secondary-container": "#dfbcff",
+                        "surface": "#0f1417",
+                        "outline": "#859397",
+                        "inverse-on-surface": "#2c3134",
+                        "on-secondary": "#490080",
+                        "surface-container-highest": "#313539",
+                        "surface-variant": "#313539",
+                        "on-primary-fixed-variant": "#004e5a",
+                        "surface-tint": "#2fd9f4",
+                        "primary-container": "#22d3ee",
+                        "on-error-container": "#ffdad6",
+                        "on-primary-container": "#005763",
+                        "on-primary-fixed": "#001f25",
+                        "primary": "#8aebff",
+                        "on-primary": "#00363e",
+                        "secondary": "#ddb8ff",
+                        "outline-variant": "#3c494c",
+                        "on-background": "#dfe3e7",
+                        "on-error": "#690005",
+                        "tertiary-fixed-dim": "#bec6e0",
+                        "tertiary": "#d5dcf6",
+                        "on-tertiary-container": "#474e64",
+                        "surface-container-low": "#171c1f",
+                        "surface-container-high": "#262b2e",
+                        "on-surface": "#dfe3e7",
+                        "surface-dim": "#0f1417",
+                        "tertiary-container": "#b9c0da",
+                        "primary-fixed": "#a2eeff",
+                        "inverse-primary": "#006877",
+                        "secondary-fixed-dim": "#ddb8ff",
+                        "surface-container": "#1b2023",
+                        "background": "#0f1417",
+                        "secondary-container": "#7c03d3",
+                        "error": "#ffb4ab",
+                        "inverse-surface": "#dfe3e7",
+                        "on-secondary-fixed": "#2c0051",
+                        "on-tertiary-fixed": "#131b2e",
+                        "on-surface-variant": "#bbc9cd"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "md": "1.5rem",
+                        "gutter": "24px",
+                        "xs": "0.5rem",
+                        "base": "4px",
+                        "sm": "1rem",
+                        "container-max": "1280px",
+                        "lg": "2.5rem",
+                        "xl": "4rem"
+                    },
+                    "fontFamily": {
+                        "headline-xl": ["beVietnamPro"],
+                        "label-sm": ["beVietnamPro"],
+                        "body-lg": ["beVietnamPro"],
+                        "title-md": ["beVietnamPro"],
+                        "headline-lg-mobile": ["beVietnamPro"],
+                        "body-md": ["beVietnamPro"],
+                        "headline-lg": ["beVietnamPro"]
+                    },
+                    "fontSize": {
+                        "headline-xl": ["40px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "800"}],
+                        "label-sm": ["14px", {"lineHeight": "20px", "fontWeight": "500"}],
+                        "body-lg": ["18px", {"lineHeight": "30px", "fontWeight": "400"}],
+                        "title-md": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                        "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "700"}],
+                        "body-md": ["16px", {"lineHeight": "26px", "fontWeight": "400"}],
+                        "headline-lg": ["32px", {"lineHeight": "44px", "fontWeight": "700"}]
+                    }
+                },
+            },
+        }
+    </script>
+</head>
+<body class="bg-surface selection:bg-primary-container selection:text-on-primary-container">
+<!-- TopNavBar -->
+<nav class="flex flex-row-reverse justify-between items-center w-full px-gutter py-4 sticky top-0 z-50 bg-surface/80 backdrop-blur-md dark:bg-surface/80 border-b border-outline-variant/20 shadow-xl">
+<div class="flex items-center gap-6">
+<span class="font-headline-lg text-headline-lg font-black bg-gradient-to-r from-secondary-container to-primary-container bg-clip-text text-transparent">موی‌هاب</span>
+<div class="hidden md:flex flex-row-reverse gap-8 items-center">
+<a class="text-on-surface-variant hover:text-primary transition-colors font-label-sm text-label-sm" href="#">خانه</a>
+<a class="text-primary border-b-2 border-primary-container pb-1 font-label-sm text-label-sm" href="#">فیلم‌ها</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors font-label-sm text-label-sm" href="#">بازیگران</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors font-label-sm text-label-sm" href="#">لیست‌ها</a>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<div class="relative hidden sm:block">
+<input class="bg-surface-container-lowest border border-outline-variant/30 rounded-full px-4 py-2 pr-10 text-right font-label-sm focus:outline-none focus:border-primary transition-all w-64" placeholder="جستجوی فیلم، سریال..." type="text"/>
+<span class="material-symbols-outlined absolute right-3 top-1/2 -translate-y-1/2 text-outline">search</span>
+</div>
+<button class="material-symbols-outlined text-on-surface-variant hover:bg-surface-variant/50 p-2 rounded-full transition-all">notifications</button>
+<div class="w-10 h-10 rounded-full border-2 border-primary-container overflow-hidden">
+<img alt="User Avatar" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBxaFfq1kQrvVggdyQqKMFriYE7NWGekylBsl_gHKdXHWrBvJw9HVSdx4t6mRJOINoqhnNislMfacaH-fhtITDcEAM9dtfAmDqHpYq5C3g9wLzYM3jwfPB2uwlN0IGmjPa9VIufpTqgAb0Px9flgUeSFFPheDi5Z_tIp240nm-jsdZWNv40mp09LFNiQDSXOrzvZ-ZzndvTvfILWybFtmS1Mx4coS9H6Sqi4lnJ9C-_bK9FmpyGk02fHCIJnSTZXJ29Akc7oQBH8yYU"/>
+</div>
+</div>
+</nav>
+<!-- SideNavBar (Hidden on Mobile) -->
+<aside class="fixed right-0 top-0 h-full hidden lg:flex flex-col z-40 bg-surface-container-low/90 backdrop-blur-xl dark:bg-surface-container-low/90 border-l border-outline-variant/20 shadow-2xl w-64 pt-24">
+<div class="px-6 mb-8">
+<h2 class="font-headline-lg text-headline-lg font-bold text-primary mb-1">منوی اصلی</h2>
+<p class="text-on-surface-variant text-sm">شخصی‌سازی تجربه شما</p>
+</div>
+<div class="flex flex-col gap-2 px-2">
+<a class="flex flex-row-reverse items-center gap-3 text-on-surface-variant p-3 hover:bg-surface-variant/30 transition-all rounded-l-xl hover:translate-x-[-4px]" href="#">
+<span class="material-symbols-outlined">home</span>
+<span class="font-label-sm text-label-sm">خانه</span>
+</a>
+<a class="flex flex-row-reverse items-center gap-3 bg-secondary-container/20 text-primary border-r-4 border-primary p-3 rounded-l-xl transition-all" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">movie</span>
+<span class="font-label-sm text-label-sm">فیلم‌ها</span>
+</a>
+<a class="flex flex-row-reverse items-center gap-3 text-on-surface-variant p-3 hover:bg-surface-variant/30 transition-all rounded-l-xl hover:translate-x-[-4px]" href="#">
+<span class="material-symbols-outlined">person</span>
+<span class="font-label-sm text-label-sm">بازیگران</span>
+</a>
+<a class="flex flex-row-reverse items-center gap-3 text-on-surface-variant p-3 hover:bg-surface-variant/30 transition-all rounded-l-xl hover:translate-x-[-4px]" href="#">
+<span class="material-symbols-outlined">list_alt</span>
+<span class="font-label-sm text-label-sm">لیست‌ها</span>
+</a>
+</div>
+</aside>
+<!-- Main Content -->
+<main class="lg:mr-64 min-h-screen">
+<!-- Hero Section -->
+<section class="relative w-full h-[716px] flex items-end">
+<div class="absolute inset-0 z-0">
+<div class="absolute inset-0 bg-gradient-to-t from-surface via-surface/60 to-transparent z-10"></div>
+<div class="absolute inset-0 bg-gradient-to-r from-surface via-transparent to-transparent z-10"></div>
+<img class="w-full h-full object-cover" data-alt="A cinematic wide-angle hero shot of a neon-drenched futuristic city at night, with towering skyscrapers reflecting vibrant cyan and magenta lights in the wet pavement below. The atmosphere is thick with cinematic fog and moody blue shadows, creating a high-end sci-fi aesthetic. The lighting is dramatic, focusing on high contrast between deep blacks and glowing elements, evoking an immersive theater experience for a premium movie platform." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBkLOQvm356ir00i2_mBevJkUi2sxMITaOXck9WW61s8xFaWwiOOq0w2mN08Jzzi2ddxfPWWfvtviLw9XVUGJ9WhWUSqIV473zu7Wtb0xGd_2TO_5wCVg5Oyf6zu4Cshf3PwzRKYzQHCkLRUMIqY3olT_Y6UCZ7sJM1YtOZsMJrT9bI0e7qjnqA36j_5JfwZSNBmNe7NR0xDQEa1bZSoUEhvD0rF6uAPwGi-hSyJoIZxmsKGKMdtUpnHlaiX4YxhkeFr3dbU0jrAAwf"/>
+</div>
+<div class="container mx-auto px-gutter relative z-20 pb-12">
+<div class="flex flex-col md:flex-row-reverse gap-8 items-end">
+<!-- Movie Poster (Small) -->
+<div class="hidden md:block w-64 aspect-[2/3] rounded-2xl overflow-hidden shadow-2xl border border-outline-variant/30 shrink-0 transform -translate-y-12">
+<img class="w-full h-full object-cover" data-alt="A professional vertical movie poster featuring a mysterious silhouette standing in a corridor of glowing cyan light. The style is minimalist and high-contrast, with dark shadows dominating the frame. Subtle text textures and film grain are visible, giving it a high-end cinematic quality. The palette is strictly dark slate and vibrant cyan, fitting the premium dark-mode glassmorphism brand identity." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBYISeSqwPszfOxnUng4WpVt05T9DxoCLCtQ2SRLoM9aXDG9prBO4QWHDP4vQx3pMGir-4cqQxh7AIYGK5mntYz3jVVsNXDvS-WI_cHXFebsx88ie8ttkxbppH5ExD5wVb_YSB_JDkXifoYIM4P-7cIFjEfsc5_kEIjYNBlUcIgpA9mWA7uxBaCvNH-UkKbK0uutHs9nd1sc-z_zQ8icZ5qpmH-lxtNck-7fvxbL3GetyHRv7EqYBHEDuo6LMQAQ-1ckahmX0imA5mJ"/>
+</div>
+<div class="flex-1 text-right">
+<div class="flex flex-row-reverse gap-3 mb-4">
+<span class="bg-primary-container/20 text-primary px-3 py-1 rounded-full font-label-sm text-xs">اکشن</span>
+<span class="bg-primary-container/20 text-primary px-3 py-1 rounded-full font-label-sm text-xs">علمی تخیلی</span>
+<span class="flex items-center gap-1 text-secondary font-bold"><span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">star</span> ۸.۹</span>
+</div>
+<h1 class="font-headline-xl text-headline-xl md:text-headline-xl mb-4 text-on-surface">میان‌ستاره‌ای (Interstellar)</h1>
+<div class="flex flex-row-reverse gap-6 text-on-surface-variant font-label-sm mb-6">
+<span class="flex items-center gap-2"><span class="material-symbols-outlined text-lg">schedule</span> ۱۶۹ دقیقه</span>
+<span class="flex items-center gap-2"><span class="material-symbols-outlined text-lg">calendar_today</span> ۲۰۱۴</span>
+<span class="flex items-center gap-2"><span class="material-symbols-outlined text-lg">public</span> ایالات متحده</span>
+</div>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-3xl leading-relaxed">
+                            در آینده‌ای نزدیک، زمین به دلیل بلایای زیست‌محیطی در حال نابودی است. گروهی از فضانوردان از طریق یک کرم‌چاله در نزدیکی زحل سفر می‌کنند تا سیاره‌ای جدید برای سکونت انسان‌ها پیدا کنند. این سفری فراتر از تصور و زمان است...
+                        </p>
+</div>
+</div>
+</div>
+</section>
+<!-- User Action Deck -->
+<section class="container mx-auto px-gutter -translate-y-8 relative z-30">
+<div class="glass-panel rounded-3xl p-6 flex flex-col md:flex-row-reverse justify-between items-center gap-8 shadow-2xl">
+<div class="flex flex-row-reverse items-center gap-6">
+<span class="font-title-md text-title-md text-on-surface">امتیاز شما:</span>
+<div class="flex flex-row-reverse gap-1" id="star-rating">
+<button class="material-symbols-outlined text-outline hover:text-primary transition-all text-3xl" data-value="1">star</button>
+<button class="material-symbols-outlined text-outline hover:text-primary transition-all text-3xl" data-value="2">star</button>
+<button class="material-symbols-outlined text-outline hover:text-primary transition-all text-3xl" data-value="3">star</button>
+<button class="material-symbols-outlined text-outline hover:text-primary transition-all text-3xl" data-value="4">star</button>
+<button class="material-symbols-outlined text-outline hover:text-primary transition-all text-3xl" data-value="5">star</button>
+</div>
+</div>
+<div class="flex flex-row-reverse gap-4 items-center w-full md:w-auto">
+<div class="relative w-full md:w-48">
+<select class="w-full bg-surface-container-highest border-none rounded-xl py-3 px-4 text-right font-label-sm appearance-none focus:ring-2 focus:ring-primary/50 text-on-surface cursor-pointer">
+<option>وضعیت تماشا</option>
+<option>دیده شده</option>
+<option>در حال تماشا</option>
+<option>در لیست انتظار</option>
+</select>
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none text-outline">expand_more</span>
+</div>
+<button class="bg-gradient-to-r from-secondary-container to-primary-container text-white px-8 py-3 rounded-xl font-bold font-title-md cyan-glow transition-all whitespace-nowrap">
+                        افزودن به لیست
+                    </button>
+</div>
+</div>
+</section>
+<!-- Content Grid -->
+<section class="container mx-auto px-gutter py-12 grid grid-cols-1 lg:grid-cols-12 gap-12">
+<!-- Left Side: Cast & Reviews -->
+<div class="lg:col-span-8 flex flex-col gap-12">
+<!-- Cast Scroll -->
+<div>
+<div class="flex justify-between items-center mb-6">
+<button class="text-primary font-label-sm hover:underline">مشاهده همه</button>
+<h2 class="font-headline-lg text-headline-lg text-on-surface">بازیگران و عوامل</h2>
+</div>
+<div class="flex flex-row-reverse gap-6 overflow-x-auto pb-4 custom-scrollbar">
+<!-- Cast Member -->
+<div class="shrink-0 w-32 flex flex-col items-center gap-3 group">
+<div class="w-24 h-24 rounded-full overflow-hidden border-2 border-outline-variant/30 group-hover:border-primary transition-all">
+<img class="w-full h-full object-cover" data-alt="A professional headshot of a middle-aged male actor with a sophisticated look, set against a dark, moody background with cinematic rim lighting. The lighting emphasizes his facial features with a cool blue tint, fitting the movie's atmospheric sci-fi theme. High resolution, high-end photography." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBwCP2SS7fP8dzq4lOdzyN94lV75AIf_vxRZyqYSFmPk3Cg5N-6CQ9HUQnK3lAWn7vg_KAkLYJWRpEZ99tNxpdH-zAdVLMIW4HHHPAY_GwRsZkLkrPQeTCgFmpaoAZXr4AGO0gAC_1tLS2ovjRenvaJBi5tw7f6z6FqPmB7SkQwMAnPl7vBSSjKVcrQaZf1z6xpgOGKQRQNuimKdgneqH7oTMiybxTv_el_iD6ylG5jb7_i6RalQBdoYrzOHvWghaQSzaY7ewe0NGbV"/>
+</div>
+<div class="text-center">
+<p class="font-label-sm text-on-surface">متیو مک‌کانهی</p>
+<p class="text-xs text-outline">کوپر</p>
+</div>
+</div>
+<!-- Cast Member -->
+<div class="shrink-0 w-32 flex flex-col items-center gap-3 group">
+<div class="w-24 h-24 rounded-full overflow-hidden border-2 border-outline-variant/30 group-hover:border-primary transition-all">
+<img class="w-full h-full object-cover" data-alt="A professional studio portrait of a famous female actress with expressive eyes, illuminated by soft-light cinematic glow from the side. The background is a deep charcoal slate, enhancing the premium cinematic feel. The image should look like a high-end publicity still for a major motion picture." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDwjGUgcawcO1InNN8WrF1AwTTddaJvYdOLpi66jn5OmQK2TD4lkssiAlrfRMu-Q6WHUmnExE6OjvsWPL6MlyxKdVpw3RXTV6OjjJsiIMbqZIqjxrRMiX_OrqCotF_9-XR522AlI-um-O_gxN6jnHafPcDXWmJL0OJS3CGlmIXMaiCBZ8EBzgNSHtbkZHpquacTwUEig2IUMFi9F383dm33LuRN8bzU5kxr9sn9LNhNTXoDxWw5HgwS6KzwAKv69WXZO9_9iwF8VgBj"/>
+</div>
+<div class="text-center">
+<p class="font-label-sm text-on-surface">ان هتوی</p>
+<p class="text-xs text-outline">براند</p>
+</div>
+</div>
+<!-- More members... -->
+<div class="shrink-0 w-32 flex flex-col items-center gap-3 group">
+<div class="w-24 h-24 rounded-full overflow-hidden border-2 border-outline-variant/30 group-hover:border-primary transition-all">
+<img class="w-full h-full object-cover" data-alt="A close-up headshot of a seasoned male character actor with grey hair, captured in a cinematic low-key lighting setup. The sharp shadows and slight blue color grade match the dark-mode aesthetic of the movie platform. Realistic skin textures and professional studio quality." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCLEaUmp5rzMiRygw0jb1u8vKvp9zr213fHKp7EUAtwM2qliSxwo0IuUyM0XRGdXRCj7nMM-QVrTtAkE9ke1zPBkGcd7L7puBIVP787zFbwmN20H8vp4zJmHRfHwB3irUv9jCBxstYwsJcYy-NNJNp57m9WT3p83x-qJfGew-i64vL29T-TeX_jsfBXRuLjH5JKJny71FsoF7TrfiPn5k-vMO-r-hjzr0AFXwR1WI4tVpwkRglIW7PjPJeypdLUw9naQldE5p5qlJKD"/>
+</div>
+<div class="text-center">
+<p class="font-label-sm text-on-surface">مایکل کین</p>
+<p class="text-xs text-outline">پروفسور برند</p>
+</div>
+</div>
+<div class="shrink-0 w-32 flex flex-col items-center gap-3 group">
+<div class="w-24 h-24 rounded-full overflow-hidden border-2 border-outline-variant/30 group-hover:border-primary transition-all">
+<img class="w-full h-full object-cover" data-alt="Portait of a young male actor in a high-fashion cinematic style, featuring dramatic lighting with deep shadows and vibrant cyan highlights on the contours of his face. The overall mood is mysterious and sophisticated, aligned with a premium film brand identity." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB2fL-uvyBxHscAhOo9tMrMtMxSPrHNtsHQj7xV-ZmngFYWVy7_3sbyjjqQzmWNpW_ECQJktk0UAxCkK-SyglGQuwN_IJvkgS-wdLjSlSJYqoZti8jat0SkHhGtm-KqLGGO1_nQsSvLzC99s2-GsT9jakE4TMlzWi7o6PiYqs3Zk6ZEtDQA9KcH2wOvt9ACiM5HzgrLni4upiyn-IYTXlCCmgnwhrt0Bwj_o9XeFenWuby7uvYhDWburCBxUQQlGq8nOM-DkoyDMVrn"/>
+</div>
+<div class="text-center">
+<p class="font-label-sm text-on-surface">تیموتی شالامی</p>
+<p class="text-xs text-outline">تام (جوان)</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Reviews Section -->
+<div>
+<div class="flex justify-between items-center mb-8">
+<div class="flex gap-4">
+<button class="bg-surface-container-high px-4 py-2 rounded-lg text-sm font-label-sm hover:bg-primary/20 transition-all">جدیدترین</button>
+<button class="bg-primary/10 text-primary px-4 py-2 rounded-lg text-sm font-label-sm border border-primary/30">محبوب‌ترین</button>
+</div>
+<h2 class="font-headline-lg text-headline-lg text-on-surface">نقد و بررسی‌ها</h2>
+</div>
+<div class="flex flex-col gap-6">
+<!-- Review Card with Spoiler -->
+<div class="glass-panel rounded-2xl p-6 relative">
+<div class="flex flex-row-reverse justify-between mb-4">
+<div class="flex flex-row-reverse items-center gap-3">
+<div class="w-12 h-12 rounded-full overflow-hidden bg-surface-container-highest">
+<img alt="Reviewer" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB9S_Rjf2-F8JJ7V6JksFVB9CPTLX2peI7P6ujhsKSgMfKYU4HijVENMg8jzrZ7Ju9YSIkS7IUraztAIRjHotoMCOSOGBm2i5bzmz0-_4g1BASB2suKRT5S3GVUOTMh9djutU-pbYj7eXkXfETSl8zSR78RVDloOStmgZ9rr6bRfNgqA-6oxAzdH8aHTZGNbUIX8qZwPC7RYFfGmZmbCMHVI7sggDJGk4ogNo66_ep4d0tL4uN7CEJ7SxDgz7StRs-5L7xJV46MZ0fS"/>
+</div>
+<div class="text-right">
+<p class="font-label-sm text-on-surface">سینا محمدی</p>
+<p class="text-xs text-outline">۳ روز پیش</p>
+</div>
+</div>
+<div class="flex flex-row-reverse gap-1 text-primary">
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 0;">star</span>
+</div>
+</div>
+<div class="relative group">
+<div class="absolute inset-0 bg-surface-container-highest/95 backdrop-blur-xl rounded-xl z-10 flex flex-col items-center justify-center cursor-pointer transition-all hover:bg-surface-container-highest/80" id="spoiler-layer">
+<span class="material-symbols-outlined text-error text-3xl mb-2">warning</span>
+<p class="text-error font-bold">حاوی اسپویلر!</p>
+<p class="text-xs text-outline mt-1">برای نمایش کلیک کنید</p>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant leading-relaxed text-right p-2">
+                                    نولان با این فیلم ثابت کرد که سینما هنوز می‌تواند مرزهای زمان و مکان را جابجا کند. موسیقی هانس زیمر در صحنه آخر واقعاً نفس‌گیر بود، وقتی که کوپر متوجه شد "آن‌ها" در واقع خود ما در آینده هستیم... شاهکاری که هرگز فراموش نخواهم کرد.
+                                </p>
+</div>
+<div class="mt-6 flex flex-row-reverse gap-4">
+<button class="flex flex-row-reverse items-center gap-1 text-sm text-outline hover:text-primary transition-all">
+<span class="material-symbols-outlined text-lg">thumb_up</span> ۲۴
+                                </button>
+<button class="flex flex-row-reverse items-center gap-1 text-sm text-outline hover:text-secondary transition-all">
+<span class="material-symbols-outlined text-lg">forum</span> ۱۲ پاسخ
+                                </button>
+</div>
+</div>
+<!-- Threaded Comment -->
+<div class="mr-12 relative">
+<div class="thread-line"></div>
+<div class="glass-panel rounded-2xl p-4 border-r-4 border-primary/40">
+<div class="flex flex-row-reverse items-center gap-3 mb-3">
+<div class="w-8 h-8 rounded-full overflow-hidden bg-surface-container-highest">
+<img alt="Replier" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDi0-LJx4cLFXMb7vTncX32eGA092Pr_FXsUzpzQEXloXGZ5VpC2vNT-S9xwJIX9HK7DW-ZnuyP64VaCKzCA82TJsUQ1XO_KiGQ2R4NCRAgEqcT8d8njOgyf8EtMfK6gR52YayDqxkel-utuuN4FQa3weu-Is9YXFFiFitgfCy8oSQOl06-74qZUedcFoJFMUCQDUCa67726qfZyvdihVP0VeHdHYd2LI1cMBzvAFYN2zP6ltdutJ4zW5Psh2TIJ88alIH0eyb2c_2H"/>
+</div>
+<div class="text-right">
+<p class="text-xs font-label-sm text-on-surface">سارا پارسا</p>
+<p class="text-[10px] text-outline">۲ روز پیش</p>
+</div>
+</div>
+<p class="text-sm text-on-surface-variant text-right leading-relaxed">
+                                    دقیقاً! اون صحنه کتابخونه و ارتباط از طریق جاذبه یکی از خلاقانه‌ترین بخش‌های فیلمنامه بود که تا حالا دیدم.
+                                </p>
+<div class="mt-3 flex flex-row-reverse">
+<button class="text-xs text-primary hover:underline">پاسخ دادن</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Post Review Box -->
+<div class="mt-12 glass-panel rounded-2xl p-6">
+<h3 class="text-on-surface font-title-md mb-4 text-right">نظر شما چیست؟</h3>
+<textarea class="w-full bg-surface-container-lowest border border-outline-variant/30 rounded-xl p-4 text-right font-body-md focus:outline-none focus:border-primary transition-all mb-4 h-32" placeholder="تجربه خود از این فیلم را بنویسید..."></textarea>
+<div class="flex justify-between items-center">
+<label class="flex flex-row-reverse items-center gap-2 cursor-pointer group">
+<input class="hidden peer" type="checkbox"/>
+<div class="w-5 h-5 rounded border border-outline group-hover:border-primary peer-checked:bg-primary peer-checked:border-primary transition-all flex items-center justify-center">
+<span class="material-symbols-outlined text-surface text-xs font-bold hidden peer-checked:block">check</span>
+</div>
+<span class="text-sm text-outline peer-checked:text-on-surface">حاوی اسپویلر است</span>
+</label>
+<button class="bg-primary text-on-primary px-6 py-2 rounded-lg font-bold hover:scale-105 transition-all">ثبت نظر</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Right Side: Sidebar Info -->
+<aside class="lg:col-span-4 flex flex-col gap-8">
+<!-- Ratings Bento -->
+<div class="glass-panel rounded-3xl p-6 flex flex-col gap-6">
+<div class="flex flex-row-reverse justify-between items-center">
+<h3 class="text-on-surface font-title-md">امتیاز منتقدین</h3>
+<span class="material-symbols-outlined text-primary">insights</span>
+</div>
+<div class="grid grid-cols-2 gap-4">
+<div class="bg-surface-container-highest/50 p-4 rounded-2xl text-center">
+<p class="text-xs text-outline mb-1">Rotten Tomatoes</p>
+<div class="flex items-center justify-center gap-2">
+<span class="text-2xl font-black text-error">۷۳٪</span>
+<span class="material-symbols-outlined text-error">local_fire_department</span>
+</div>
+</div>
+<div class="bg-surface-container-highest/50 p-4 rounded-2xl text-center">
+<p class="text-xs text-outline mb-1">Metacritic</p>
+<div class="flex items-center justify-center gap-2">
+<span class="text-2xl font-black text-secondary">۷۴</span>
+<span class="material-symbols-outlined text-secondary">analytics</span>
+</div>
+</div>
+</div>
+<!-- Watch Progress -->
+<div class="pt-4 border-t border-outline-variant/20">
+<div class="flex flex-row-reverse justify-between text-xs text-outline mb-2">
+<span>پیشرفت تماشا</span>
+<span>۱۲۰ / ۱۶۹ دقیقه</span>
+</div>
+<div class="w-full h-2 bg-surface-container-lowest rounded-full overflow-hidden">
+<div class="h-full bg-gradient-to-l from-secondary-container to-primary-container" style="width: 71%"></div>
+</div>
+</div>
+</div>
+<!-- Technical Details -->
+<div class="glass-panel rounded-3xl p-6 flex flex-col gap-4">
+<h3 class="text-on-surface font-title-md text-right mb-2">اطلاعات فنی</h3>
+<div class="flex flex-row-reverse justify-between items-center text-sm">
+<span class="text-outline">کارگردان</span>
+<span class="text-on-surface">کریستوفر نولان</span>
+</div>
+<div class="flex flex-row-reverse justify-between items-center text-sm">
+<span class="text-outline">نویسنده</span>
+<span class="text-on-surface">جاناتان نولان</span>
+</div>
+<div class="flex flex-row-reverse justify-between items-center text-sm">
+<span class="text-outline">بودجه</span>
+<span class="text-on-surface">۱۶۵ میلیون دلار</span>
+</div>
+<div class="flex flex-row-reverse justify-between items-center text-sm">
+<span class="text-outline">زبان اصلی</span>
+<span class="text-on-surface">انگلیسی</span>
+</div>
+</div>
+<!-- Related Movies -->
+<div>
+<h3 class="text-on-surface font-title-md text-right mb-6">فیلم‌های مشابه</h3>
+<div class="flex flex-col gap-4">
+<a class="group flex flex-row-reverse gap-4 glass-panel p-3 rounded-2xl hover:bg-surface-variant/30 transition-all" href="#">
+<div class="w-16 h-20 rounded-xl overflow-hidden shrink-0">
+<img class="w-full h-full object-cover" data-alt="A small film thumbnail of a futuristic city under a stormy sky, with a single bright light beam shooting into the clouds. Cinematic, dark, and consistent with the sci-fi movie hub aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAXlKFvRK2bWaSs2KmOLuKwjb9Q7HUeWVc2RViCqafeFsxxuq4qJZWNkoUUBRPu0bG-Q_4q3cnHKQP326Rsx-isti-h8Iatxb4gxjdbcyC8-_O1u5c3flt2KG3ef4-QWOHpRXbfGmzsv653SaB01OKtMEKH4BDKbx6DoGOItl88yAIfdMbvyz3N7HOQs_MGZOTpqoyHzNJ3v0b9RWQbEsd__CG6D6pLegixAZZyDao5PzEgdkdmsTXu87EAwpY_9_KH0-WBUf66ErcU"/>
+</div>
+<div class="text-right flex flex-col justify-center">
+<p class="text-sm font-bold group-hover:text-primary transition-colors">سرآغاز (Inception)</p>
+<p class="text-xs text-outline">۲۰۱۰ • اکشن</p>
+</div>
+</a>
+<a class="group flex flex-row-reverse gap-4 glass-panel p-3 rounded-2xl hover:bg-surface-variant/30 transition-all" href="#">
+<div class="w-16 h-20 rounded-xl overflow-hidden shrink-0">
+<img class="w-full h-full object-cover" data-alt="A film thumbnail showing a lone astronaut walking on a desolate red Martian landscape, with the vast darkness of space in the background. High-contrast lighting and rich textures." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDE8nRuWNxdTPyCs2HruwRak4c1xM-HnDiYhs6_AE9a7KK4Xav8cy_ixfoMUCC3sO5rcmNgM3v-CaAbrQ7NKGFaSWpvEK5sRP_jAgFhVuGILOwnCk1KhIpK69ZOP4ggRWiA1rdPscGxteHkvTAt2SoejW587bKcRjJTOeoVvblcmJ96AN5BiwhTunL8idIDHFiA7ZVIEU7LrYTlOsXVd8vZBFO2lyMlEDTfv_zMX5DQdW0Y4kwSSZquVjIm1iuAEUQHgFsZg35lrjk5"/>
+</div>
+<div class="text-right flex flex-col justify-center">
+<p class="text-sm font-bold group-hover:text-primary transition-colors">مریخی (The Martian)</p>
+<p class="text-xs text-outline">۲۰۱۵ • درام</p>
+</div>
+</a>
+</div>
+</div>
+</aside>
+</section>
+</main>
+<!-- Footer -->
+<footer class="lg:mr-64 w-full py-12 px-gutter flex flex-col md:flex-row-reverse justify-between items-center gap-8 bg-surface-container-lowest dark:bg-surface-container-lowest border-t border-outline-variant/10">
+<div class="text-right">
+<span class="font-headline-lg-mobile text-headline-lg-mobile font-bold text-primary block mb-2">موی‌هاب</span>
+<p class="font-label-sm text-label-sm text-on-surface-variant max-w-xs">شبکه اجتماعی تخصصی فیلم و سریال برای فارسی‌زبانان سراسر جهان.</p>
+</div>
+<div class="flex flex-row-reverse gap-8">
+<a class="text-on-surface-variant hover:text-surface-bright hover:underline decoration-primary font-label-sm text-label-sm" href="#">درباره ما</a>
+<a class="text-on-surface-variant hover:text-surface-bright hover:underline decoration-primary font-label-sm text-label-sm" href="#">تماس با ما</a>
+<a class="text-on-surface-variant hover:text-surface-bright hover:underline decoration-primary font-label-sm text-label-sm" href="#">قوانین</a>
+<a class="text-on-surface-variant hover:text-surface-bright hover:underline decoration-primary font-label-sm text-label-sm" href="#">تبلیغات</a>
+</div>
+<p class="font-label-sm text-label-sm text-outline">© ۱۴۰۲ موی‌هاب. تمامی حقوق محفوظ است.</p>
+</footer>
+<script>
+        // Star Rating Interaction
+        const starRating = document.getElementById('star-rating');
+        const stars = starRating.querySelectorAll('button');
+        
+        stars.forEach(star => {
+            star.addEventListener('click', () => {
+                const val = parseInt(star.getAttribute('data-value'));
+                stars.forEach((s, idx) => {
+                    if (idx < val) {
+                        s.style.fontVariationSettings = "'FILL' 1";
+                        s.classList.add('text-primary');
+                        s.classList.remove('text-outline');
+                    } else {
+                        s.style.fontVariationSettings = "'FILL' 0";
+                        s.classList.remove('text-primary');
+                        s.classList.add('text-outline');
+                    }
+                });
+            });
+        });
+
+        // Spoiler Toggle
+        const spoilerLayer = document.getElementById('spoiler-layer');
+        if (spoilerLayer) {
+            spoilerLayer.addEventListener('click', () => {
+                spoilerLayer.style.opacity = '0';
+                setTimeout(() => spoilerLayer.remove(), 300);
+            });
+        }
+    </script>
+</body></html>

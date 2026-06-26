@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+
+<html class="dark" dir="rtl" lang="fa"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        @import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@100;300;400;500;700;900&display=swap');
+        
+        :root {
+            --font-beVietnamPro: 'Vazirmatn', sans-serif;
+        }
+
+        body {
+            font-family: 'Vazirmatn', sans-serif;
+            background-color: #0f1417;
+            color: #dfe3e7;
+            overflow-x: hidden;
+        }
+
+        .glass-card {
+            background: rgba(23, 28, 31, 0.8);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .glass-card:hover {
+            border-color: rgba(47, 217, 244, 0.3);
+            box-shadow: 0 0 20px rgba(47, 217, 244, 0.1);
+        }
+
+        .gradient-text {
+            background: linear-gradient(90deg, #22d3ee, #7c03d3);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 6px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: #0a0f12;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #313539;
+            border-radius: 10px;
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-container-lowest": "#0a0f12",
+                        "surface-bright": "#353a3d",
+                        "on-tertiary": "#283044",
+                        "tertiary-fixed": "#dae2fd",
+                        "secondary-fixed": "#f0dbff",
+                        "error-container": "#93000a",
+                        "primary-fixed-dim": "#2fd9f4",
+                        "on-secondary-fixed-variant": "#6800b4",
+                        "on-tertiary-fixed-variant": "#3f465c",
+                        "on-secondary-container": "#dfbcff",
+                        "surface": "#0f1417",
+                        "outline": "#859397",
+                        "inverse-on-surface": "#2c3134",
+                        "on-secondary": "#490080",
+                        "surface-container-highest": "#313539",
+                        "surface-variant": "#313539",
+                        "on-primary-fixed-variant": "#004e5a",
+                        "surface-tint": "#2fd9f4",
+                        "primary-container": "#22d3ee",
+                        "on-error-container": "#ffdad6",
+                        "on-primary-container": "#005763",
+                        "on-primary-fixed": "#001f25",
+                        "primary": "#8aebff",
+                        "on-primary": "#00363e",
+                        "secondary": "#ddb8ff",
+                        "outline-variant": "#3c494c",
+                        "on-background": "#dfe3e7",
+                        "on-error": "#690005",
+                        "tertiary-fixed-dim": "#bec6e0",
+                        "tertiary": "#d5dcf6",
+                        "on-tertiary-container": "#474e64",
+                        "surface-container-low": "#171c1f",
+                        "surface-container-high": "#262b2e",
+                        "on-surface": "#dfe3e7",
+                        "surface-dim": "#0f1417",
+                        "tertiary-container": "#b9c0da",
+                        "primary-fixed": "#a2eeff",
+                        "inverse-primary": "#006877",
+                        "secondary-fixed-dim": "#ddb8ff",
+                        "surface-container": "#1b2023",
+                        "background": "#0f1417",
+                        "secondary-container": "#7c03d3",
+                        "error": "#ffb4ab",
+                        "inverse-surface": "#dfe3e7",
+                        "on-secondary-fixed": "#2c0051",
+                        "on-tertiary-fixed": "#131b2e",
+                        "on-surface-variant": "#bbc9cd"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "md": "1.5rem",
+                        "gutter": "24px",
+                        "xs": "0.5rem",
+                        "base": "4px",
+                        "sm": "1rem",
+                        "container-max": "1280px",
+                        "lg": "2.5rem",
+                        "xl": "4rem"
+                    },
+                    "fontFamily": {
+                        "headline-xl": ["Vazirmatn"],
+                        "label-sm": ["Vazirmatn"],
+                        "body-lg": ["Vazirmatn"],
+                        "title-md": ["Vazirmatn"],
+                        "headline-lg-mobile": ["Vazirmatn"],
+                        "body-md": ["Vazirmatn"],
+                        "headline-lg": ["Vazirmatn"]
+                    },
+                    "fontSize": {
+                        "headline-xl": ["40px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "800"}],
+                        "label-sm": ["14px", {"lineHeight": "20px", "fontWeight": "500"}],
+                        "body-lg": ["18px", {"lineHeight": "30px", "fontWeight": "400"}],
+                        "title-md": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                        "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "700"}],
+                        "body-md": ["16px", {"lineHeight": "26px", "fontWeight": "400"}],
+                        "headline-lg": ["32px", {"lineHeight": "44px", "fontWeight": "700"}]
+                    }
+                },
+            },
+        }
+    </script>
+</head>
+<body class="bg-background text-on-surface min-h-screen">
+<!-- TopNavBar Implementation -->
+<nav class="bg-surface/80 backdrop-blur-md dark:bg-surface/80 flex flex-row-reverse justify-between items-center w-full px-gutter py-4 sticky top-0 z-50 border-b border-outline-variant/20 shadow-xl">
+<div class="flex items-center gap-6 flex-row-reverse">
+<span class="font-headline-lg text-headline-lg font-black bg-gradient-to-r from-secondary-container to-primary-container bg-clip-text text-transparent">موی‌هاب</span>
+<div class="hidden md:flex flex-row-reverse gap-8">
+<a class="font-label-sm text-label-sm text-on-surface-variant hover:text-primary transition-colors" href="#">خانه</a>
+<a class="font-label-sm text-label-sm text-on-surface-variant hover:text-primary transition-colors" href="#">فیلم‌ها</a>
+<a class="font-label-sm text-label-sm text-on-surface-variant hover:text-primary transition-colors" href="#">بازیگران</a>
+<a class="font-label-sm text-label-sm text-primary border-b-2 border-primary-container pb-1" href="#">لیست‌ها</a>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<div class="relative hidden sm:block">
+<input class="bg-surface-container-lowest border-none rounded-full py-2 px-10 text-right w-64 focus:ring-2 focus:ring-primary-container transition-all" placeholder="جستجوی فیلم..." type="text"/>
+<span class="material-symbols-outlined absolute right-3 top-1/2 -translate-y-1/2 text-outline">search</span>
+</div>
+<button class="material-symbols-outlined text-on-surface-variant hover:bg-surface-variant/50 p-2 rounded-full transition-all">notifications</button>
+<div class="w-10 h-10 rounded-full overflow-hidden border-2 border-primary-container">
+<img alt="User Avatar" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCrqQ1jyTAoI1UgQsfLps5iatCXkMUXdb8TfVFhpFPie-OrJ5vmzfII2t7xZBHcoe-b2m2iaqMTjmhu0IitFNVIxUGIEnKFgp18801k1clxvP2-nTUJ6ioQb9LuuK9zN6HaK1qnQwCSTkpwk-xkDd9oNGFU8xxcWrBHgmoCZ9WvdtoVBdOO0BSMU_yiV8gEfF-s26LtjhzTgoBoWTd3A1FH-irPPHyehAUUldEj_GN-Cuu5ladc337o7XSatNDem4mDAhwoj4NsmW4U"/>
+</div>
+</div>
+</nav>
+<!-- SideNavBar (Desktop Fixed) -->
+<aside class="fixed right-0 top-0 h-full hidden lg:flex flex-col z-40 bg-surface-container-low/90 backdrop-blur-xl dark:bg-surface-container-low/90 border-l border-outline-variant/20 shadow-2xl w-64 pt-24 pb-8 px-4">
+<div class="mb-10 text-right px-4">
+<h3 class="font-headline-lg text-headline-lg font-bold text-primary">موی‌هاب</h3>
+<p class="text-on-surface-variant text-sm">شبکه اجتماعی فیلم</p>
+</div>
+<nav class="flex flex-col gap-2">
+<a class="flex flex-row-reverse items-center gap-3 text-on-surface-variant p-3 hover:bg-surface-variant/30 hover:translate-x-[-4px] transition-all rounded-l-xl" href="#">
+<span class="material-symbols-outlined">home</span>
+<span class="font-label-sm text-label-sm">خانه</span>
+</a>
+<a class="flex flex-row-reverse items-center gap-3 text-on-surface-variant p-3 hover:bg-surface-variant/30 hover:translate-x-[-4px] transition-all rounded-l-xl" href="#">
+<span class="material-symbols-outlined">movie</span>
+<span class="font-label-sm text-label-sm">فیلم‌ها</span>
+</a>
+<a class="flex flex-row-reverse items-center gap-3 text-on-surface-variant p-3 hover:bg-surface-variant/30 hover:translate-x-[-4px] transition-all rounded-l-xl" href="#">
+<span class="material-symbols-outlined">person</span>
+<span class="font-label-sm text-label-sm">بازیگران</span>
+</a>
+<a class="flex flex-row-reverse items-center gap-3 bg-secondary-container/20 text-primary border-r-4 border-primary p-3 rounded-l-xl" href="#">
+<span class="material-symbols-outlined">list_alt</span>
+<span class="font-label-sm text-label-sm">لیست‌ها</span>
+</a>
+</nav>
+<div class="mt-auto px-4">
+<div class="bg-surface-variant/20 p-4 rounded-xl border border-outline-variant/20">
+<p class="text-xs text-on-surface-variant mb-2">اشتراک ویژه</p>
+<p class="font-bold text-sm mb-3">دسترسی نامحدود</p>
+<button class="w-full py-2 bg-primary text-on-primary rounded-lg text-xs font-bold transition-all active:scale-95">ارتقا حساب</button>
+</div>
+</div>
+</aside>
+<!-- Main Content -->
+<main class="lg:mr-64 p-gutter max-w-container-max mx-auto">
+<!-- Hero Header -->
+<header class="flex flex-col md:flex-row-reverse justify-between items-center gap-6 mb-12">
+<div class="text-right">
+<h1 class="font-headline-xl text-headline-xl mb-2">لیست‌های من</h1>
+<p class="text-on-surface-variant font-body-md text-body-md max-w-md">مجموعه‌های اختصاصی خود را مدیریت کنید و با دوستانتان به اشتراک بگذارید.</p>
+</div>
+<button class="flex items-center gap-3 px-8 py-4 bg-gradient-to-r from-secondary-container to-primary-container text-white rounded-2xl font-bold shadow-lg shadow-secondary-container/20 hover:brightness-110 active:scale-95 transition-all">
+<span class="material-symbols-outlined">add_circle</span>
+<span class="font-title-md text-title-md">ساخت لیست جدید</span>
+</button>
+</header>
+<!-- Search & Filter Bar -->
+<section class="mb-10">
+<div class="flex flex-row-reverse items-center gap-4 overflow-x-auto pb-4 no-scrollbar">
+<button class="bg-primary text-on-primary px-6 py-2 rounded-full whitespace-nowrap text-sm font-bold">همه لیست‌ها</button>
+<button class="bg-surface-variant/30 text-on-surface px-6 py-2 rounded-full whitespace-nowrap text-sm hover:bg-surface-variant/50 transition-all">تماشا شده‌ها</button>
+<button class="bg-surface-variant/30 text-on-surface px-6 py-2 rounded-full whitespace-nowrap text-sm hover:bg-surface-variant/50 transition-all">مورد علاقه</button>
+<button class="bg-surface-variant/30 text-on-surface px-6 py-2 rounded-full whitespace-nowrap text-sm hover:bg-surface-variant/50 transition-all">پیشنهاد دوستان</button>
+<div class="mr-auto">
+<button class="flex items-center gap-2 text-on-surface-variant hover:text-primary transition-all">
+<span class="text-sm">مرتب‌سازی</span>
+<span class="material-symbols-outlined">sort</span>
+</button>
+</div>
+</div>
+</section>
+<!-- Bento Grid of Lists -->
+<div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-8">
+<!-- List Card 1 -->
+<div class="glass-card rounded-3xl p-6 flex flex-col group">
+<div class="flex flex-row-reverse justify-between items-start mb-6">
+<div>
+<h3 class="font-title-md text-title-md mb-1">سینمای وحشت کلاسیک</h3>
+<p class="text-on-surface-variant text-xs">۱۲ فیلم • ۲۸ مرداد ۱۴۰۲</p>
+</div>
+<button class="material-symbols-outlined text-on-surface-variant hover:text-primary">more_vert</button>
+</div>
+<div class="grid grid-cols-3 gap-2 mb-6 h-48 overflow-hidden rounded-2xl">
+<div class="h-full">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="A moody, high-contrast promotional poster for a classic horror movie featuring a dimly lit gothic mansion under a full moon. The atmosphere is thick with fog and dark shadows, rendered in a cinematic glassmorphism style with deep blues and eerie highlights. The aesthetic is sophisticated and suspenseful, matching a premium movie hub interface." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB8x4zIbq_O93g9qdkloUCJ009jNri5-awoxvS-fge0Pm-KfT83IwFURETKE7HMSqzS31yNRUjPfrMpT6Pw9bgs2R9Wf016pU23YkXg7RDW7lSiGN_9tZs-aQ5ve_4oVd2nd9NjRFAnK8JW_0iRF8kbkA0t-OlaYlDUBDNUtYXOf3QAbMq0Idesqu8qtUptgoEpLU2gNvmoANZE7FzS7NwOIyCTmCx9K1GODJvqGS3bZ08kYc-kvtSQzTju76NxWsyul17UI6BUJlMB"/>
+</div>
+<div class="grid grid-rows-2 gap-2">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="Close up of a vintage movie projector in a dark room, casting a single beam of dusty light. The color palette is composed of deep slates and cyan accents, with a grainy, film-noir texture. The lighting is dramatic and evocative of a high-end cinema experience." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBbNFReHK1Id-LJKMf76FsKgVtltqVoKSrjOk4fFacO6ULdJugZO42QC6I6kH0f-Uil33tj40PAm2_hQd8Z7fnDt8N3KdZqtMpAWYsPwZPqChzg-dpiOdiNJ1Nw2CsTyJJpzUKIsijsdsEA1WtIytsmTheovyxXxgZrwck5X7i6BB4W_rUNlFu5junXBCH6PEQ7i5TBPom8VQwMyBxCyS5uKhCx_cDi8NGWTATGQc5KjJFd5BI5J5WzCHirqTnq8V2Q3W84cWgbR2Ny"/>
+<div class="relative h-full">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="Abstract cinematic background showing rows of empty theater seats in low light, reflecting a faint neon purple glow from an unseen screen. The composition is artistic and minimalist, with a strong focus on depth and translucent glass-like layers. High-quality digital rendering in 4K resolution." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAGuolCqsjT9hue1OhQcGwgPc6Q9WPkpWqFBLoAPNqXuRJMCa1yh1uK44dVRgAD0ntqjr7J4es4KAkuxElpIzDlM58hix3UodWJH9L2Wuo3p5JPsN5t7q0LPNep0vA0_I48u29uyqZDn5fbdFe6YL4gQi53dR3roW_g-o15caw00e0u9jc58C6TcRWkF9aF8bFQlkgxZIbARN23gIUx5MrAX_T0yCKDgD6WO1nIUYTubJ_jEyzvadvM9AWF9uPxmKwULHaMd99hWz0I"/>
+<div class="absolute inset-0 bg-black/60 flex items-center justify-center font-bold">+۹</div>
+</div>
+</div>
+</div>
+<div class="flex flex-row-reverse items-center justify-between mt-auto">
+<div class="flex -space-x-reverse space-x-2">
+<img alt="Avatar" class="w-6 h-6 rounded-full border border-surface-container-high" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAEnbo9fONtEjwAuBmLfCiUaP8TfsCBzki0AAjqMUzogX1ulBPbOUjgMGWhvTayh2QhMqh_zgxrfvUKz--3PgTwTb6duVSYVOguH7MVv_izRowsyGmdnyzsrKaH1rsHus0bFG1GAV9ceAu7Mp6W73M0w-uQsallv_5VmkZMg4SA8bFfxhCyCuAPLk5m67I8X3w-kTNJK-qlOBR9mgyCpBJ1FAndWfq1so0c5puOMmnWA-Fwo4uE5ynNJ09B11MVDBVdhWdCPtZ7vMhH"/>
+<img alt="Avatar" class="w-6 h-6 rounded-full border border-surface-container-high" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAaWc8Hyo3TASkad0gnZPctoXvB15YYI3ghKTXKMEY9_B2jbwhWv4nz0yUisVfo8rDvy2638270MTnv0GunWquCKoQVGVIGk3a0zwCe2uPbmNRdvOoiCsn-1utQeGGMjLpX0GM6IWV-jnQBOl6rvSxVEXBAz7_1DjAaGz7p5aEK5urnxtoBmiiYzLWls3CaV2uJslSChVCA76ToDzpDYWg97hH_uJdpi5mwp6GynsSTZLtxR0N-hG0-qT7QONsSdm_y1Dsmv6rtGpVy"/>
+<img alt="Avatar" class="w-6 h-6 rounded-full border border-surface-container-high" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAVvSKKcaBtcVLgyG_JREsiZCEKzv5Ii0uzicy8kMDXXZfZo7FLik_KvFlTJ8oaLmPDvOVqmL32Wu3-L-A5ghOgZI29uQBnC0GOZBCqOfbHNpFr3KgyMpISD2nWcMldp1dFRSwvU9FdiDClr55Z2fRE2YJE0tT1HkhEVVSklOZeFfTZyXXmhm0WN2d9YddlF7jnowZRDJKRty2R1lY_6NgDej2ycI01Hwit3a3aFf_iXqMnjnttXZQrKtrfkxALibNGy3lNhcPSxaBr"/>
+</div>
+<div class="flex items-center gap-2 text-primary">
+<span class="text-xs font-bold">مشاهده لیست</span>
+<span class="material-symbols-outlined text-sm">arrow_back_ios</span>
+</div>
+</div>
+</div>
+<!-- List Card 2 -->
+<div class="glass-card rounded-3xl p-6 flex flex-col group">
+<div class="flex flex-row-reverse justify-between items-start mb-6">
+<div>
+<h3 class="font-title-md text-title-md mb-1">علمی تخیلی‌های دهه اخیر</h3>
+<p class="text-on-surface-variant text-xs">۲۴ فیلم • ۱۰ شهریور ۱۴۰۲</p>
+</div>
+<button class="material-symbols-outlined text-on-surface-variant hover:text-primary">more_vert</button>
+</div>
+<div class="grid grid-cols-2 gap-2 mb-6 h-48 overflow-hidden rounded-2xl">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="Futuristic cityscape at night with soaring skyscrapers and glowing neon holograms in cyan and magenta. The image has a deep cinematic contrast with soft bokeh lights in the background. The visual style is sleek, tech-forward, and immersive, representing a high-end sci-fi movie collection." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDQsx1KlRAKAyLUZ61wCh9YEUkAHHpaljaFcSPpiYxBR1QnU8vRuDMC7UWl-srZbzfAVPrkhwKmGRO_LJLZn0-GDPzrKnjkHOq3vTI3gEQJ3bZpuA22p0fC0ry94qt3MkJ1713pbydWnMcYNrUrGRIzlpsTLTMJB9AlCJLwwdOQHaDfx3UihbQGd7Q2J57Mvp_EBzf8eJQxOrpHNAcnE-EbmHAEoRRDHGGzW7cGwzp3Sd2M2vvjMPs4-wTjYFWJ8tKiW5ppUGxuAdr9"/>
+<div class="grid grid-rows-2 gap-2">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="High-resolution digital art of a celestial nebula with swirling clouds of cosmic dust in deep blues and vibrant purples. Small pinpricks of bright stars dot the expanse. The lighting is ethereal and wide-angle, creating a sense of immense space and wonder suitable for a sci-fi film hub." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBRQvoBgNP4VoH3OCtRxOFNCnCZYLXPLBLZBfw2hvSsyL3xAvU0eJj2SNNvOFpH5Y1FsawjAEjg9ASPCOK_9fjkjKRv-28jNvW6Bcr5TIAacNlqL_11A3bYVd-4ZF9xC920xH_fw6mMjZfqlra0HJnmw8WxEonZwHXOe1ddR8BTQ0DefFUsvXkTgyw9T6ArX1Q1r5v72PzxziJbxPTWoMmSGfqLPd1EhhLiJWaTDub-f-P3xTxbqL3qFkQxOJ0JX7wkfJnE-d8zM1YA"/>
+<div class="bg-surface-container-high flex items-center justify-center font-bold text-primary">+۲۲</div>
+</div>
+</div>
+<div class="flex flex-row-reverse items-center justify-between mt-auto">
+<div class="flex -space-x-reverse space-x-2">
+<img alt="Avatar" class="w-6 h-6 rounded-full border border-surface-container-high" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDdCaf_QONh2AlU1TGWUO7KM4rqubgLsh1Ql5TjIRkwHzvQZ5_VrzEjCtZ7Ua6_1_rvJ2oW8J9uD_BFGTpwi3vYE6K-ZvS3RVmhNvn_IxvkZjA5GYn_TAjUgErh2eII_XYF52VJrii73S3Vsim9lN2SPvwjZe8WfoLD0m2ioEbwk5fMfljeH0dtS3DOaPcSh_dKlVUKPJ6I7-UDGBuaXOFk8P8jSZKsSvuH-cjdT2Z9qD6pnMiu-V8ULZ-X__D21izN6xCrzoSTayTI"/>
+</div>
+<div class="flex items-center gap-2 text-primary">
+<span class="text-xs font-bold">مشاهده لیست</span>
+<span class="material-symbols-outlined text-sm">arrow_back_ios</span>
+</div>
+</div>
+</div>
+<!-- List Card 3 (Empty State Visual) -->
+<div class="border-2 border-dashed border-outline-variant/30 rounded-3xl p-6 flex flex-col items-center justify-center text-center group cursor-pointer hover:border-primary/50 transition-all">
+<div class="w-16 h-16 rounded-full bg-surface-variant/30 flex items-center justify-center mb-4 group-hover:bg-primary/20 group-hover:text-primary transition-all">
+<span class="material-symbols-outlined text-3xl">add</span>
+</div>
+<h3 class="font-title-md text-title-md mb-2">لیست جدید بسازید</h3>
+<p class="text-on-surface-variant text-sm max-w-[200px]">فیلم‌های محبوب خود را در یک دسته‌بندی جدید قرار دهید.</p>
+</div>
+<!-- List Card 4 -->
+<div class="glass-card rounded-3xl p-6 flex flex-col group">
+<div class="flex flex-row-reverse justify-between items-start mb-6">
+<div>
+<h3 class="font-title-md text-title-md mb-1">برترین‌های نولان</h3>
+<p class="text-on-surface-variant text-xs">۸ فیلم • ۰۵ مهر ۱۴۰۲</p>
+</div>
+<button class="material-symbols-outlined text-on-surface-variant hover:text-primary">more_vert</button>
+</div>
+<div class="flex gap-2 mb-6 h-48 overflow-hidden rounded-2xl">
+<img class="w-2/3 h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="A cinematic wide shot of a man standing alone in a vast, minimalist architectural space with symmetrical lines and cold blue lighting. The mood is intellectual and intense, mirroring the aesthetic of Christopher Nolan's films. The image features a sharp focus and deep depth of field with a slight glassmorphic blur around the edges." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDmS7fGzvPHLwdA2ThtSmSWSkswprht4D1kZuTtN_EOSs0cQKBfwMl8YG-_vPIQhGf7hApNH3DwDLhRpx46AGM7cGM5-ZWNQlIpXH-CPsrgdawn3L3D5W9d_QmDBGwS6-WbcfvSaSYmKnVzIRnfGYmHVAWj33XTnUwX0_6M34fAfsv9ZpmhOOGxxYyQegXHygbj7yACcZtLUGpo0VqR5OKcI50m3NVv0swjTWNKXiwLkvAxH7pN2SINdLot7BgvApoL0l9NZAaVaTdF"/>
+<div class="w-1/3 flex flex-col gap-2">
+<div class="h-1/2 bg-surface-container-high rounded-lg overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="Dramatic mountain landscape under a twilight sky with a single bright star. The tones are muted grays and deep indigos, reflecting a somber yet epic cinematic tone." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCHxVVofMxvDjYFSje_vSZ5s9gTWbuLwZkJtfldWIa4GBC2XV--DZ4XD9eSZ-UD_QJ4MCKr29SappY29wjD56yo936WgPg_gIVbjXY4FAQv7yATcZHsV9b73FkhPtal99pTnrcbXzWy_DEHX5g7e39xwIGua5zO7-2WZzGXHSlryqxSWN56vyfoES5OKEe7R9mDi2EeRTCk6jMs7MVCy1XKDR6c1m5n6VCsWe3235VOr9f5PS8WvIpfksIc3FzbXDQvxAgb8jbB3Ofa"/>
+</div>
+<div class="h-1/2 bg-surface-container-high rounded-lg overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="Close up of a sleek airplane wing flying through dense white clouds during the golden hour. Warm orange light contrasts with the cool metallic surface of the plane." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCfg2_aDOg3EAkW-O-7ZAco7vX3dhN5UT9dIF7DgKgfFhYKyKMdfiM4h4fRIVwLPipn9BxKlkn_KQe4uvGaPJPT8yKg1hBrNnFBbpFoeANG02FNLDmSXGEsfB_1_PR0KXaYnuULcpWLPD1IVZR5dhkrlN6A83PNVQI7nHwqSsL5NzRF3E-7ItMPDDobiWqA8jkyqSsHbUxFu9TiJYmOGD7a2gC9JGVUHB0YzCl2mylS-HF3N24oa-3VKgI-OjdZWcdTNt8-QIJfhjAo"/>
+</div>
+</div>
+</div>
+<div class="flex flex-row-reverse items-center justify-between mt-auto">
+<div class="flex -space-x-reverse space-x-2">
+<img alt="Avatar" class="w-6 h-6 rounded-full border border-surface-container-high" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCP2TofkxaoLJcsezbQw0B_xr1uc3AJYaLeFuewghL6Xodzyd9-y3Mfkite00NkK96mIjRofDHpbq57IbX22faqPgSM_ShMI9hJLRDB-yhMtBKYlSaFvuXjhG4OGIKP16eJeM_Dd6P_WPKGKpidm4F0m-SCihvqS11xRR2QIqy_mkLRtR2oM3wBHv-ZNdxTp6c31_UeAgVbETv1edhLLGkGltkJyhJrGeBYZTcmxyHVzqKpNkE4RgWBM8goX2zSR_nIpc0jLH1w5pYY"/>
+<img alt="Avatar" class="w-6 h-6 rounded-full border border-surface-container-high" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD-ASX2BsSleR8edSrS96v47-eR4bw8XWE1My7OLbs1lABtkm9pY4cR876H0hPupfXOLbOsf30CNFG8JQm9oZLanYTnrp_AERVU-6iQlapXgPRWyufS1WQqAN7My8Rb6_tOabrgEqDj9rnZumwipD45eKdm9f-Usa69KdVFpYVg4G7wnnfwodwzoSmKkYECwOGzrfz_kLGEpw7bxZn_9NDYArvDDn4JurKUqlnsdb9t4tJV0GtC3xHtT0UenxkExi4zVCgAWYUpI6Tl"/>
+</div>
+<div class="flex items-center gap-2 text-primary">
+<span class="text-xs font-bold">مشاهده لیست</span>
+<span class="material-symbols-outlined text-sm">arrow_back_ios</span>
+</div>
+</div>
+</div>
+<!-- List Card 5 -->
+<div class="glass-card rounded-3xl p-6 flex flex-col group">
+<div class="flex flex-row-reverse justify-between items-start mb-6">
+<div>
+<h3 class="font-title-md text-title-md mb-1">انیمیشن‌های خانوادگی</h3>
+<p class="text-on-surface-variant text-xs">۴۲ فیلم • ۲۰ آبان ۱۴۰۲</p>
+</div>
+<button class="material-symbols-outlined text-on-surface-variant hover:text-primary">more_vert</button>
+</div>
+<div class="grid grid-cols-4 gap-2 mb-6 h-48 overflow-hidden rounded-2xl">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="Colorful, vibrant 3D stylized animation scene showing a lush magical forest with glowing plants and friendly creature silhouettes. The lighting is warm and joyful, with a bright color palette of greens, pinks, and yellows. The design is high-quality and playful, suitable for a family movie collection." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDtcvHN_fJHEb0nwfjJVLKKOIxgTf02lFtFVuWHfOweeRt_8Uv6oHosPY8gMzQil6ZT6d2mwk7WVAw-bgqt6C8MiyVG1CbPUtVyBXMFb0btu5F9IXrnknwKRzwW7XbB3WinuuUHoUSVNw3GSvS9v2XkNqQeYT7E93oVzVEBWr7dDvTSv0r2AM07s-vURk8qTqC4Hz8ulGD4bzQ-Yc15IYS5ODrnTV-iwhdhBQ9lOq_VKh6fMmqP0fpG6gwhFS_TF3GmwLiuZtszgS5S"/>
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="Close up of bright assorted candies in a glass jar, with a soft-focus background of a carnival. The colors are saturated and cheerful. The aesthetic is whimsical and high-contrast, perfect for an animation-themed hub section." src="https://lh3.googleusercontent.com/aida-public/AB6AXuATINRtmMwSlF8h9ODEHjfwQJ1gwa5dtB7GM2v9jLk1NlyhrYrbU-ARvnI0ZH5AyrJHd4TLnGaT6aXf6iQg7wJ81nbRYMbuTCAHm85LmlRuT-O-X8Qwde_HHy_Ze6RwAAYPsGfBtovcA_xvjvWLr3iRcCVFu4YVqBAcfNpzVX4YwmvrXRVQhEMi4iK27260-C422P7PbIzgNl6yyvIFxsVzGPURnTpJFy-vxDjWnSdYHEyfbhOgxBw0RGzW1RtptUvdB23sXqJ2KO3H"/>
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="Whimsical night sky with a giant crescent moon that looks like it's made of glowing cheese, surrounded by fluffy purple clouds. The style is charming and illustrative, with a premium digital finish." src="https://lh3.googleusercontent.com/aida-public/AB6AXuA4R9hlktbwTPlUvvWtnDnDOKfZ-oUI4lz4dGL3DNwwyco1qCN9i7ZKb6VddDHmetK91avJ-Df_QQtiKoKIBwygPz04YDA0OlY2kkVIELrY9Ep8etgBVomW_aIxYSqCM8kNJDjANXdTc2hTpGUl8Vm3uFSiaFWIaZSl_EX0cxOD-fGJMd-rjM1DVhbEDFJE49vewTwaf-U6H1yNRlqHXPHyjhq-Pim7n3n1NDmMZ11_qxIte2S2PxVsszsEtT84bAsfausB-YWlxCsQ"/>
+<div class="bg-surface-container-high flex items-center justify-center font-bold text-primary">+۳۹</div>
+</div>
+<div class="flex flex-row-reverse items-center justify-between mt-auto">
+<div class="flex -space-x-reverse space-x-2">
+<img alt="Avatar" class="w-6 h-6 rounded-full border border-surface-container-high" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCQxEMPr6D0j3cWo4-8D1NkX396HkyKcbspbPGXYNROt-yUzoA0IqNUo8GeQrmhXqFLqkN9Gtv3xhH8pk-JKDOrRZjTRkVAn3gua_p4iwbFrkbG2lewUgeD1dm5W990vBfeKsq0aLwdoGLASU8b7Je1CGyczaf6gIitmw2a9rkC3ap4L_xBCTxDIuOPo4D82ytI3YataeV0wqkkM5mwJVmjtYgOBJ2nAn48Ox0WjHMHlBAyMbRG-Rx217L-g4oFcWClbWcmn6UhCbdk"/>
+</div>
+<div class="flex items-center gap-2 text-primary">
+<span class="text-xs font-bold">مشاهده لیست</span>
+<span class="material-symbols-outlined text-sm">arrow_back_ios</span>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Footer Implementation -->
+<footer class="w-full py-12 px-gutter flex flex-col md:flex-row-reverse justify-between items-center gap-8 bg-surface-container-lowest dark:bg-surface-container-lowest border-t border-outline-variant/10 mt-20">
+<div class="text-right">
+<span class="font-headline-lg-mobile text-headline-lg-mobile font-bold text-primary">موی‌هاب</span>
+<p class="font-body-md text-body-md text-on-surface-variant mt-2">پاتوق فیلم‌بازهای حرفه‌ای</p>
+</div>
+<div class="flex flex-row-reverse gap-8">
+<a class="font-label-sm text-label-sm text-on-surface-variant hover:text-surface-bright hover:underline decoration-primary transition-all" href="#">درباره ما</a>
+<a class="font-label-sm text-label-sm text-on-surface-variant hover:text-surface-bright hover:underline decoration-primary transition-all" href="#">تماس با ما</a>
+<a class="font-label-sm text-label-sm text-on-surface-variant hover:text-surface-bright hover:underline decoration-primary transition-all" href="#">قوانین</a>
+<a class="font-label-sm text-label-sm text-on-surface-variant hover:text-surface-bright hover:underline decoration-primary transition-all" href="#">تبلیغات</a>
+</div>
+<p class="font-label-sm text-label-sm text-on-surface-variant">© ۱۴۰۲ موی‌هاب. تمامی حقوق محفوظ است.</p>
+</footer>
+<!-- Floating Action Button (FAB) -->
+<button class="fixed bottom-8 left-8 w-14 h-14 bg-primary text-on-primary rounded-full shadow-2xl flex items-center justify-center lg:hidden z-50 hover:scale-110 active:scale-95 transition-all">
+<span class="material-symbols-outlined">add</span>
+</button>
+<script>
+        // Simple micro-interaction for cards
+        document.querySelectorAll('.glass-card').forEach(card => {
+            card.addEventListener('mousedown', () => card.style.transform = 'scale(0.98)');
+            card.addEventListener('mouseup', () => card.style.transform = 'scale(1)');
+            card.addEventListener('mouseleave', () => card.style.transform = 'scale(1)');
+        });
+
+        // Search bar focus effect
+        const searchInput = document.querySelector('input[type="text"]');
+        if(searchInput) {
+            searchInput.addEventListener('focus', () => {
+                searchInput.parentElement.classList.add('scale-105');
+            });
+            searchInput.addEventListener('blur', () => {
+                searchInput.parentElement.classList.remove('scale-105');
+            });
+        }
+    </script>
+</body></html>

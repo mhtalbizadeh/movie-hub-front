@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+
+<html class="dark" dir="rtl" lang="fa"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>موی‌هاب - آرشیو فیلم‌ها</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        @font-face {
+            font-family: 'beVietnamPro';
+            src: url('https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800;900&display=swap');
+        }
+        body {
+            font-family: 'beVietnamPro', Tahoma, sans-serif;
+            background-color: #0f1417;
+            color: #dfe3e7;
+            overflow-x: hidden;
+        }
+        .glass-panel {
+            background: rgba(23, 28, 31, 0.8);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        .movie-card-glow:hover {
+            box-shadow: 0 0 20px rgba(47, 217, 244, 0.15);
+            border-color: rgba(47, 217, 244, 0.3);
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: #0a0f12; }
+        ::-webkit-scrollbar-thumb { background: #313539; border-radius: 10px; }
+        ::-webkit-scrollbar-thumb:hover { background: #2fd9f4; }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                "surface-container-lowest": "#0a0f12",
+                "surface-bright": "#353a3d",
+                "on-tertiary": "#283044",
+                "tertiary-fixed": "#dae2fd",
+                "secondary-fixed": "#f0dbff",
+                "error-container": "#93000a",
+                "primary-fixed-dim": "#2fd9f4",
+                "on-secondary-fixed-variant": "#6800b4",
+                "on-tertiary-fixed-variant": "#3f465c",
+                "on-secondary-container": "#dfbcff",
+                "surface": "#0f1417",
+                "outline": "#859397",
+                "inverse-on-surface": "#2c3134",
+                "on-secondary": "#490080",
+                "surface-container-highest": "#313539",
+                "surface-variant": "#313539",
+                "on-primary-fixed-variant": "#004e5a",
+                "surface-tint": "#2fd9f4",
+                "primary-container": "#22d3ee",
+                "on-error-container": "#ffdad6",
+                "on-primary-container": "#005763",
+                "on-primary-fixed": "#001f25",
+                "primary": "#8aebff",
+                "on-primary": "#00363e",
+                "secondary": "#ddb8ff",
+                "outline-variant": "#3c494c",
+                "on-background": "#dfe3e7",
+                "on-error": "#690005",
+                "tertiary-fixed-dim": "#bec6e0",
+                "tertiary": "#d5dcf6",
+                "on-tertiary-container": "#474e64",
+                "surface-container-low": "#171c1f",
+                "surface-container-high": "#262b2e",
+                "on-surface": "#dfe3e7",
+                "surface-dim": "#0f1417",
+                "tertiary-container": "#b9c0da",
+                "primary-fixed": "#a2eeff",
+                "inverse-primary": "#006877",
+                "secondary-fixed-dim": "#ddb8ff",
+                "surface-container": "#1b2023",
+                "background": "#0f1417",
+                "secondary-container": "#7c03d3",
+                "error": "#ffb4ab",
+                "inverse-surface": "#dfe3e7",
+                "on-secondary-fixed": "#2c0051",
+                "on-tertiary-fixed": "#131b2e",
+                "on-surface-variant": "#bbc9cd"
+              },
+              "borderRadius": {
+                "DEFAULT": "0.25rem",
+                "lg": "0.5rem",
+                "xl": "0.75rem",
+                "full": "9999px"
+              },
+              "spacing": {
+                "md": "1.5rem",
+                "gutter": "24px",
+                "xs": "0.5rem",
+                "base": "4px",
+                "sm": "1rem",
+                "container-max": "1280px",
+                "lg": "2.5rem",
+                "xl": "4rem"
+              },
+              "fontFamily": {
+                "headline-xl": ["beVietnamPro"],
+                "label-sm": ["beVietnamPro"],
+                "body-lg": ["beVietnamPro"],
+                "title-md": ["beVietnamPro"],
+                "headline-lg-mobile": ["beVietnamPro"],
+                "body-md": ["beVietnamPro"],
+                "headline-lg": ["beVietnamPro"]
+              },
+              "fontSize": {
+                "headline-xl": ["40px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "800"}],
+                "label-sm": ["14px", {"lineHeight": "20px", "fontWeight": "500"}],
+                "body-lg": ["18px", {"lineHeight": "30px", "fontWeight": "400"}],
+                "title-md": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "700"}],
+                "body-md": ["16px", {"lineHeight": "26px", "fontWeight": "400"}],
+                "headline-lg": ["32px", {"lineHeight": "44px", "fontWeight": "700"}]
+              }
+            }
+          }
+        }
+    </script>
+</head>
+<body class="bg-background text-on-background">
+<!-- TopNavBar -->
+<header class="bg-surface/80 backdrop-blur-md dark:bg-surface/80 shadow-xl border-b border-outline-variant/20 flex flex-row-reverse justify-between items-center w-full px-gutter py-4 sticky top-0 z-50">
+<div class="flex items-center gap-6 flex-row-reverse">
+<h1 class="font-headline-lg text-headline-lg font-black bg-gradient-to-r from-secondary-container to-primary-container bg-clip-text text-transparent">موی‌هاب</h1>
+<nav class="hidden md:flex flex-row-reverse items-center gap-6">
+<a class="font-label-sm text-label-sm text-on-surface-variant hover:text-primary transition-colors" href="#">خانه</a>
+<a class="font-label-sm text-label-sm text-primary border-b-2 border-primary-container pb-1" href="#">فیلم‌ها</a>
+<a class="font-label-sm text-label-sm text-on-surface-variant hover:text-primary transition-colors" href="#">بازیگران</a>
+<a class="font-label-sm text-label-sm text-on-surface-variant hover:text-primary transition-colors" href="#">لیست‌ها</a>
+</nav>
+</div>
+<div class="flex items-center gap-4 flex-row-reverse">
+<div class="relative group hidden sm:block">
+<span class="material-symbols-outlined absolute right-3 top-1/2 -translate-y-1/2 text-outline-variant group-focus-within:text-primary transition-colors">search</span>
+<input class="bg-surface-container-highest/50 border-none rounded-full pr-10 pl-4 py-2 w-64 text-on-surface placeholder:text-outline-variant focus:ring-2 focus:ring-primary-container transition-all" placeholder="جستجوی فیلم، سریال..." type="text"/>
+</div>
+<button class="w-10 h-10 flex items-center justify-center rounded-full hover:bg-surface-variant/50 transition-all duration-300">
+<span class="material-symbols-outlined text-on-surface" data-icon="notifications">notifications</span>
+</button>
+<div class="w-10 h-10 rounded-full overflow-hidden border border-outline-variant/30">
+<img alt="User Avatar" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBL_TvUU4_JN3NKTt-vg73RGwAPOiboYFYuPZR-_yVyHTVJEzI2VbVBFXF-LDPCz3yraAcRUl6dtVpVMJv0fudh8qQiMwdIvn_i0o2HDg1h5cY7UqQ7i-Qr0dfadZxXD3Nlqyt8HqW-g42yG6TGtacqVHW2me7s0eYzA7JdmyDsgMm9LOkZVOyA4a6O5PoKXwBkn13_p5gDL2Lrb2-m3Uz4TxL4ErZL6qgS0YSeOQIq8Fq78nuwSzyQFJLe1CaJk1UiYrrcwbBO3_Yb"/>
+</div>
+</div>
+</header>
+<div class="flex flex-row-reverse min-h-screen">
+<!-- SideNavBar (Desktop Only) -->
+<aside class="hidden lg:flex fixed right-0 top-16 h-[calc(100vh-64px)] w-64 bg-surface-container-low/90 backdrop-blur-xl dark:bg-surface-container-low/90 border-l border-outline-variant/20 shadow-2xl flex-col z-40 p-6 overflow-y-auto">
+<div class="mb-8 flex flex-col items-end">
+<span class="font-headline-lg text-headline-lg font-bold text-primary">موی‌هاب</span>
+<span class="text-on-surface-variant text-xs opacity-70">شبکه اجتماعی فیلم</span>
+</div>
+<div class="space-y-2">
+<a class="flex flex-row-reverse items-center gap-3 text-on-surface-variant p-3 hover:bg-surface-variant/30 transition-all hover:translate-x-[-4px] rounded-xl" href="#">
+<span class="material-symbols-outlined" data-icon="home">home</span>
+<span class="font-label-sm text-label-sm">خانه</span>
+</a>
+<a class="flex flex-row-reverse items-center gap-3 bg-secondary-container/20 text-primary border-r-4 border-primary p-3 rounded-l-xl" href="#">
+<span class="material-symbols-outlined" data-icon="movie" style="font-variation-settings: 'FILL' 1;">movie</span>
+<span class="font-label-sm text-label-sm">فیلم‌ها</span>
+</a>
+<a class="flex flex-row-reverse items-center gap-3 text-on-surface-variant p-3 hover:bg-surface-variant/30 transition-all hover:translate-x-[-4px] rounded-xl" href="#">
+<span class="material-symbols-outlined" data-icon="person">person</span>
+<span class="font-label-sm text-label-sm">بازیگران</span>
+</a>
+<a class="flex flex-row-reverse items-center gap-3 text-on-surface-variant p-3 hover:bg-surface-variant/30 transition-all hover:translate-x-[-4px] rounded-xl" href="#">
+<span class="material-symbols-outlined" data-icon="list_alt">list_alt</span>
+<span class="font-label-sm text-label-sm">لیست‌ها</span>
+</a>
+</div>
+<div class="mt-auto pt-6 border-t border-outline-variant/10">
+<div class="bg-gradient-to-br from-secondary-container/40 to-primary-container/20 p-4 rounded-2xl relative overflow-hidden group">
+<div class="absolute -right-4 -top-4 w-16 h-16 bg-white/10 rounded-full blur-xl group-hover:scale-150 transition-transform duration-700"></div>
+<p class="text-xs font-bold mb-2">پیشنهاد هوشمند</p>
+<p class="text-[10px] opacity-80 leading-relaxed mb-3">فیلم‌های مورد علاقه خود را بر اساس سلیقه هوش مصنوعی پیدا کنید.</p>
+<button class="w-full py-2 bg-primary text-on-primary-container text-[11px] font-bold rounded-lg hover:brightness-110 transition-all">اکنون کشف کنید</button>
+</div>
+</div>
+</aside>
+<!-- Main Content Area -->
+<main class="flex-1 lg:pr-64 p-gutter pt-8">
+<!-- Page Header & Filters -->
+<section class="mb-12">
+<div class="flex flex-col md:flex-row-reverse justify-between items-start md:items-center gap-6 mb-8">
+<div>
+<h2 class="font-headline-xl text-headline-xl text-on-surface mb-2">آرشیو فیلم‌ها</h2>
+<p class="text-on-surface-variant font-body-md text-body-md">بیش از ۵۰,۰۰۰ عنوان فیلم از برترین آثار سینمای جهان</p>
+</div>
+<div class="flex items-center gap-2">
+<button class="bg-surface-container-high px-4 py-2 rounded-xl flex items-center gap-2 border border-outline-variant/30 hover:border-primary/50 transition-all">
+<span class="material-symbols-outlined text-sm">tune</span>
+<span class="text-sm">فیلترهای پیشرفته</span>
+</button>
+</div>
+</div>
+<!-- Filter Bar Bento -->
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 glass-panel p-4 rounded-2xl">
+<!-- Search Input -->
+<div class="relative">
+<span class="material-symbols-outlined absolute right-3 top-1/2 -translate-y-1/2 text-outline-variant">search</span>
+<input class="w-full bg-surface-container-lowest border border-outline-variant/20 rounded-xl pr-10 pl-4 py-3 text-sm focus:ring-1 focus:ring-primary focus:outline-none transition-all" placeholder="نام فیلم یا کارگردان..." type="text"/>
+</div>
+<!-- Genre Dropdown -->
+<div class="relative group">
+<span class="material-symbols-outlined absolute right-3 top-1/2 -translate-y-1/2 text-outline-variant">theater_comedy</span>
+<select class="w-full appearance-none bg-surface-container-lowest border border-outline-variant/20 rounded-xl pr-10 pl-4 py-3 text-sm focus:ring-1 focus:ring-primary focus:outline-none cursor-pointer">
+<option>همه ژانرها</option>
+<option>درام</option>
+<option>اکشن</option>
+<option>علمی تخیلی</option>
+<option>ترسناک</option>
+</select>
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline-variant pointer-events-none">expand_more</span>
+</div>
+<!-- Year Range -->
+<div class="relative">
+<span class="material-symbols-outlined absolute right-3 top-1/2 -translate-y-1/2 text-outline-variant">calendar_today</span>
+<select class="w-full appearance-none bg-surface-container-lowest border border-outline-variant/20 rounded-xl pr-10 pl-4 py-3 text-sm focus:ring-1 focus:ring-primary focus:outline-none cursor-pointer">
+<option>بازه زمانی: همه</option>
+<option>۲۰۲۰ به بعد</option>
+<option>۲۰۱۰ - ۲۰۱۹</option>
+<option>۲۰۰۰ - ۲۰۰۹</option>
+<option>کلاسیک</option>
+</select>
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline-variant pointer-events-none">expand_more</span>
+</div>
+<!-- Sort By -->
+<div class="relative">
+<span class="material-symbols-outlined absolute right-3 top-1/2 -translate-y-1/2 text-outline-variant">sort</span>
+<select class="w-full appearance-none bg-surface-container-lowest border border-outline-variant/20 rounded-xl pr-10 pl-4 py-3 text-sm focus:ring-1 focus:ring-primary focus:outline-none cursor-pointer">
+<option>مرتب‌سازی: محبوبیت</option>
+<option>جدیدترین‌ها</option>
+<option>امتیاز منتقدان</option>
+<option>بیشترین لایک</option>
+</select>
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline-variant pointer-events-none">expand_more</span>
+</div>
+</div>
+</section>
+<!-- Movie Grid -->
+<div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 xl:grid-cols-5 gap-6 mb-16">
+<!-- Movie Card 1 -->
+<div class="group relative flex flex-col gap-3 transition-transform duration-500 hover:-translate-y-2">
+<div class="aspect-[2/3] rounded-2xl overflow-hidden glass-panel border border-outline-variant/10 relative movie-card-glow transition-all duration-300">
+<img class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" data-alt="A moody, cinematic movie poster featuring a solitary figure standing in a futuristic, neon-drenched city street at night. The atmosphere is thick with fog and blue-cyan lighting reflecting off wet asphalt. Deep cinematic shadows and sharp highlights create a high-contrast, professional movie aesthetic with purple-to-cyan color accents." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCL4SSuxCZd57fwnZ7poZnxq5X2FXj2kp8usR1EEzxFS1h_ABow7opwdMYll7hQUTCXhELvS8UaCr3m0Aq0q83VA-rMhugu6G2Lyv42gQYobjHdEdQ2irqOaTrCvGL-AszS5rlSpjb5CYPJSZRR7l_1elMQCPkATgkm5JimVlDS6oGTmtPxWOcrs46FrcopNFUZ17TRe6k8A7sP9iK6w3mSIkByYtMw_pz_gbE_ahZlSOHGsrx6YN5NyL9MXyq-yVWOhmbAQ_U1R6U4"/>
+<div class="absolute inset-0 bg-gradient-to-t from-surface-container-lowest via-transparent to-transparent opacity-80"></div>
+<div class="absolute top-3 left-3 bg-surface/80 backdrop-blur-md px-2 py-1 rounded-lg flex items-center gap-1 border border-primary/20">
+<span class="material-symbols-outlined text-[14px] text-primary" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="text-[12px] font-bold text-primary">۸.۵</span>
+</div>
+<div class="absolute bottom-4 right-4 left-4 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+<button class="w-full py-2 bg-primary/90 text-on-primary-container text-xs font-bold rounded-xl backdrop-blur-md hover:bg-primary transition-all">مشاهده جزئیات</button>
+</div>
+</div>
+<div class="flex flex-col gap-1 items-end px-1">
+<h3 class="font-title-md text-[16px] text-on-surface truncate w-full text-right">میان ستاره‌ای</h3>
+<p class="text-[12px] text-on-surface-variant">علمی تخیلی • ۲۰۱۴</p>
+</div>
+</div>
+<!-- Movie Card 2 -->
+<div class="group relative flex flex-col gap-3 transition-transform duration-500 hover:-translate-y-2">
+<div class="aspect-[2/3] rounded-2xl overflow-hidden glass-panel border border-outline-variant/10 relative movie-card-glow transition-all duration-300">
+<img class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" data-alt="A dark cinematic movie poster focusing on a high-tech control room with multiple glowing displays and holographic maps. The scene is illuminated by soft cyan light from the screens, casting long shadows. The style is premium and immersive, representing a high-stakes sci-fi thriller. Rich textures of metallic surfaces and digital light rays create a sense of depth and mystery." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDz_A4DMNRLVz3YYpVtDKdcNcd9ngcO1uU_na7A5zIY3bLkYtWJrIUernmoEAZiKk2QlLj3OGvpedIn6h9_0a-vzQhaN1U1mK5y-HAv8g2GwPm061KE--fwejoVeqEREL7KvyFUhBMKggOpX_BwNTuMMRHjzeIlEFahb352gn7D34Fg1vb_7AK-TwzkqbUDx2gJ-byvzcB2H9VJ8JcTrLpXv0Qq2oqfUuP_2afZOvDQQkmnRTtfeMTIsCabMExCRmxz3pe0AAUepXmO"/>
+<div class="absolute inset-0 bg-gradient-to-t from-surface-container-lowest via-transparent to-transparent opacity-80"></div>
+<div class="absolute top-3 left-3 bg-surface/80 backdrop-blur-md px-2 py-1 rounded-lg flex items-center gap-1 border border-primary/20">
+<span class="material-symbols-outlined text-[14px] text-primary" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="text-[12px] font-bold text-primary">۹.۱</span>
+</div>
+<div class="absolute bottom-4 right-4 left-4 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+<button class="w-full py-2 bg-primary/90 text-on-primary-container text-xs font-bold rounded-xl backdrop-blur-md hover:bg-primary transition-all">مشاهده جزئیات</button>
+</div>
+</div>
+<div class="flex flex-col gap-1 items-end px-1">
+<h3 class="font-title-md text-[16px] text-on-surface truncate w-full text-right">شوالیه تاریکی</h3>
+<p class="text-[12px] text-on-surface-variant">اکشن • ۲۰۰۸</p>
+</div>
+</div>
+<!-- Movie Card 3 -->
+<div class="group relative flex flex-col gap-3 transition-transform duration-500 hover:-translate-y-2">
+<div class="aspect-[2/3] rounded-2xl overflow-hidden glass-panel border border-outline-variant/10 relative movie-card-glow transition-all duration-300">
+<img class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" data-alt="A high-contrast movie poster with a cinematic landscape of a distant desert planet under two large moons. The sky is a deep purple-black with bright starlight. Minimalist silhouette of a spacecraft landing in the distance. Professional cinematic lighting with orange and cyan accents on the horizon, creating a sophisticated and epic sci-fi adventure mood." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDGY42biUd0aZQ6Dc6AXQPXBqbYCN-u9rTymuWvimiMOGtqmhANEtte9eA67gLwi3ds07lEHtTVvC0F7PAKOix889LXT3g1AlrLKM_Hx3Z47IoWgpReyhjXy8zalfj-BmiYjhZyCyKVZqTowrlJyjk1SSazNyxRLuWyY3xaSmiMYNz5_EMpFjGbxNmTcvhnM0VDEpnhQWlu0ghkjcgqhePIDtNL_-tPWKf1ZyzQnbnt5LLruxcy2H6_2LHCJHOm1IiQYxyAGM7EdkG7"/>
+<div class="absolute inset-0 bg-gradient-to-t from-surface-container-lowest via-transparent to-transparent opacity-80"></div>
+<div class="absolute top-3 left-3 bg-surface/80 backdrop-blur-md px-2 py-1 rounded-lg flex items-center gap-1 border border-primary/20">
+<span class="material-symbols-outlined text-[14px] text-primary" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="text-[12px] font-bold text-primary">۸.۸</span>
+</div>
+<div class="absolute bottom-4 right-4 left-4 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+<button class="w-full py-2 bg-primary/90 text-on-primary-container text-xs font-bold rounded-xl backdrop-blur-md hover:bg-primary transition-all">مشاهده جزئیات</button>
+</div>
+</div>
+<div class="flex flex-col gap-1 items-end px-1">
+<h3 class="font-title-md text-[16px] text-on-surface truncate w-full text-right">تل‌ماسه</h3>
+<p class="text-[12px] text-on-surface-variant">درام • ۲۰۲۱</p>
+</div>
+</div>
+<!-- Movie Card 4 -->
+<div class="group relative flex flex-col gap-3 transition-transform duration-500 hover:-translate-y-2">
+<div class="aspect-[2/3] rounded-2xl overflow-hidden glass-panel border border-outline-variant/10 relative movie-card-glow transition-all duration-300">
+<img class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" data-alt="A cinematic film still as a movie poster showing an intimate conversation between two people in a dark, atmospheric jazz club. Soft golden amber lighting from candles on the table contrasts with deep blue shadows in the background. Smoke swirls artistically in the air. The mood is romantic, sophisticated, and noir, captured with high-end camera equipment and rich color grading." src="https://lh3.googleusercontent.com/aida-public/AB6AXuATF-tqOZEwe4RM52fBicTkHJ7JRYfPjXFGzZUKkFWwGLfEchYoKr9dctLH3_YE1sbGf8CUZYjmZKwznoHCSfXviNjs6YRloQ2nRmuMdH51lmMJ5AVjOqm_oJoL4-T2mqoRhJdsAGo5UrWC92pbzWCQN0i6BPDi_pBnu905marSdQ1tygzJ_HB29P40GDz2vXiF38F3qOUwq8x6YCVJSOEzRC5fFGxXXkOa_xgneMGn4w3-4PVHzcJAk19i4FVHiBoZjndHPjvGi9Te"/>
+<div class="absolute inset-0 bg-gradient-to-t from-surface-container-lowest via-transparent to-transparent opacity-80"></div>
+<div class="absolute top-3 left-3 bg-surface/80 backdrop-blur-md px-2 py-1 rounded-lg flex items-center gap-1 border border-primary/20">
+<span class="material-symbols-outlined text-[14px] text-primary" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="text-[12px] font-bold text-primary">۷.۹</span>
+</div>
+<div class="absolute bottom-4 right-4 left-4 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+<button class="w-full py-2 bg-primary/90 text-on-primary-container text-xs font-bold rounded-xl backdrop-blur-md hover:bg-primary transition-all">مشاهده جزئیات</button>
+</div>
+</div>
+<div class="flex flex-col gap-1 items-end px-1">
+<h3 class="font-title-md text-[16px] text-on-surface truncate w-full text-right">لالالند</h3>
+<p class="text-[12px] text-on-surface-variant">موزیکال • ۲۰۱۶</p>
+</div>
+</div>
+<!-- Movie Card 5 -->
+<div class="group relative flex flex-col gap-3 transition-transform duration-500 hover:-translate-y-2">
+<div class="aspect-[2/3] rounded-2xl overflow-hidden glass-panel border border-outline-variant/10 relative movie-card-glow transition-all duration-300">
+<img class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" data-alt="A professional horror movie poster showing a mysterious forest shrouded in thick, ghostly white mist at twilight. Thin, dark, gnarled tree branches reach across the frame like claws. A single, glowing red eye or light source is visible deep within the fog. High-contrast blacks and vibrant crimson accents create a chilling, modern cinematic aesthetic with sharp detail." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBG2O7H_qT8CDMdjiVjpauHYxmA-KRz5ETK3RG82Ci07AhuSrDm-CUtcKRWUXXS4LFh20gwvwTrUfgPANYVFJW89y-th5UdFlZG_eGRCwwT_R3Vodjnbl8iAmjPNc75UfMEcvQrv8Kv39c3Png_RNguLSfQ576iL2i1ddi005byBDpTpGK7QPUCzRvrtdzSNimQlOw5KWj07Lq_YvL1gSAY9NpOIimLCLRYq48bpNbEwXIBtmn2lGMKumJ6n-fQF4bHclGndGg0cDGI"/>
+<div class="absolute inset-0 bg-gradient-to-t from-surface-container-lowest via-transparent to-transparent opacity-80"></div>
+<div class="absolute top-3 left-3 bg-surface/80 backdrop-blur-md px-2 py-1 rounded-lg flex items-center gap-1 border border-primary/20">
+<span class="material-symbols-outlined text-[14px] text-primary" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="text-[12px] font-bold text-primary">۸.۲</span>
+</div>
+<div class="absolute bottom-4 right-4 left-4 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+<button class="w-full py-2 bg-primary/90 text-on-primary-container text-xs font-bold rounded-xl backdrop-blur-md hover:bg-primary transition-all">مشاهده جزئیات</button>
+</div>
+</div>
+<div class="flex flex-col gap-1 items-end px-1">
+<h3 class="font-title-md text-[16px] text-on-surface truncate w-full text-right">احضار</h3>
+<p class="text-[12px] text-on-surface-variant">ترسناک • ۲۰۱۳</p>
+</div>
+</div>
+<!-- Movie Card 6 -->
+<div class="group relative flex flex-col gap-3 transition-transform duration-500 hover:-translate-y-2">
+<div class="aspect-[2/3] rounded-2xl overflow-hidden glass-panel border border-outline-variant/10 relative movie-card-glow transition-all duration-300">
+<img class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" data-alt="A vibrant animated movie poster style digital illustration of a colorful underwater kingdom with glowing corals and bioluminescent sea creatures. The color palette is dominated by rich purples, teals, and magentas. Friendly characters peek from behind ornate coral structures. The lighting is magical and bright, with rays of sunshine piercing through the water surface from above." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCBfOb0rI80dDwo9-Pmwo2rtFUG5jPaM2q_e_SUKwwBx-orJsIGEX9yQ9kigr8b-tTcsQ7XqtY-TYDhJwMW2IHVu-AwM6R_lvvX1dquEF6vi93t4WrCozRUocAVPMxf-za2Lr0LxiGRSpq6XGC-PUtsHt3dESmUmEOplR-wCEAcZLmCxIiH3954Ztg6l_Ile9gPEuq3wWWyV2vz1ON6tIGodcXVvHSrWPz9WKqtT6X4YohqVn4kSzCRGRYpVWhbv2rOQvO-NQrLaBvp"/>
+<div class="absolute inset-0 bg-gradient-to-t from-surface-container-lowest via-transparent to-transparent opacity-80"></div>
+<div class="absolute top-3 left-3 bg-surface/80 backdrop-blur-md px-2 py-1 rounded-lg flex items-center gap-1 border border-primary/20">
+<span class="material-symbols-outlined text-[14px] text-primary" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="text-[12px] font-bold text-primary">۸.۰</span>
+</div>
+<div class="absolute bottom-4 right-4 left-4 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+<button class="w-full py-2 bg-primary/90 text-on-primary-container text-xs font-bold rounded-xl backdrop-blur-md hover:bg-primary transition-all">مشاهده جزئیات</button>
+</div>
+</div>
+<div class="flex flex-col gap-1 items-end px-1">
+<h3 class="font-title-md text-[16px] text-on-surface truncate w-full text-right">روح</h3>
+<p class="text-[12px] text-on-surface-variant">انیمیشن • ۲۰۲۰</p>
+</div>
+</div>
+<!-- Movie Card 7 -->
+<div class="group relative flex flex-col gap-3 transition-transform duration-500 hover:-translate-y-2">
+<div class="aspect-[2/3] rounded-2xl overflow-hidden glass-panel border border-outline-variant/10 relative movie-card-glow transition-all duration-300">
+<img class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" data-alt="An artistic black and white cinematic poster of an old European city street with cobblestones and vintage street lamps. A lone figure in a long coat walks into the misty distance. High contrast lighting with sharp highlights and deep, velvety blacks creates a timeless, classic noir film aesthetic. The mood is lonely, poetic, and mysterious." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCoQlFu0nnYou3vOVC_E0ZbZ70zoP2OOnDq3IiZyo2EN2rSbSjg6cagzSr9Of968olzzPPQHeJWXN4YuMMVEwk2IdcbpGFrAOC93wzrxwXyNRh0z7nDwLQQjXVJ5avXaer0nCobM9LGungajl4BuN5fOLiq-cLdp8FhXVd97a8S4YmGoCNV08AxUJqH9VV6kX2xzdKYy6EypqDq7vDQVa7aWw8fs2oJ4nnRc2CNg7is-WzlWheIYOX1U9ksDa4qG8wEwfo0cE1CnR4W"/>
+<div class="absolute inset-0 bg-gradient-to-t from-surface-container-lowest via-transparent to-transparent opacity-80"></div>
+<div class="absolute top-3 left-3 bg-surface/80 backdrop-blur-md px-2 py-1 rounded-lg flex items-center gap-1 border border-primary/20">
+<span class="material-symbols-outlined text-[14px] text-primary" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="text-[12px] font-bold text-primary">۹.۳</span>
+</div>
+<div class="absolute bottom-4 right-4 left-4 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+<button class="w-full py-2 bg-primary/90 text-on-primary-container text-xs font-bold rounded-xl backdrop-blur-md hover:bg-primary transition-all">مشاهده جزئیات</button>
+</div>
+</div>
+<div class="flex flex-col gap-1 items-end px-1">
+<h3 class="font-title-md text-[16px] text-on-surface truncate w-full text-right">رستگاری در شاوشنک</h3>
+<p class="text-[12px] text-on-surface-variant">درام • ۱۹۹۴</p>
+</div>
+</div>
+<!-- Movie Card 8 -->
+<div class="group relative flex flex-col gap-3 transition-transform duration-500 hover:-translate-y-2">
+<div class="aspect-[2/3] rounded-2xl overflow-hidden glass-panel border border-outline-variant/10 relative movie-card-glow transition-all duration-300">
+<img class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" data-alt="A cinematic science fiction poster featuring a massive, intricate space station orbiting a blue and white Earth. Sunlight glints off the solar panels and metal hull, creating brilliant flares. The deep black of space is filled with a subtle field of stars. The image is crisp, detailed, and epic in scale, utilizing a professional palette of deep blue and metallic silver with cyan highlights." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCDKTOyrCRqmWzR9Mmy4Qe-hu__TQlzyoFmb7u9JQc7qWDBUFBv36002pgKKRdZa7iysdDxGpruGFDeL9TfvhPnZKmWUMzUl2-cnYYam7aKgUg9saWd7ISgFhA0a8d8aS-DhD3oAjsBKaQ4OY1Xz8txoa0Isv2mTTa-6woQgPvMALnQTwzxWttbII7qOV9mwf6eqnjH-w9SRUbPz0aMDru-YziW4l6oFPwDl4nvc2gVyNQb10qHu0_fyZtQZfwokeuJsfVHLHwdPDfG"/>
+<div class="absolute inset-0 bg-gradient-to-t from-surface-container-lowest via-transparent to-transparent opacity-80"></div>
+<div class="absolute top-3 left-3 bg-surface/80 backdrop-blur-md px-2 py-1 rounded-lg flex items-center gap-1 border border-primary/20">
+<span class="material-symbols-outlined text-[14px] text-primary" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="text-[12px] font-bold text-primary">۸.۷</span>
+</div>
+<div class="absolute bottom-4 right-4 left-4 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+<button class="w-full py-2 bg-primary/90 text-on-primary-container text-xs font-bold rounded-xl backdrop-blur-md hover:bg-primary transition-all">مشاهده جزئیات</button>
+</div>
+</div>
+<div class="flex flex-col gap-1 items-end px-1">
+<h3 class="font-title-md text-[16px] text-on-surface truncate w-full text-right">جاذبه</h3>
+<p class="text-[12px] text-on-surface-variant">ماجراجویی • ۲۰۱۳</p>
+</div>
+</div>
+</div>
+<!-- Pagination -->
+<div class="flex flex-row-reverse justify-center items-center gap-3 mb-16">
+<button class="w-10 h-10 rounded-xl glass-panel flex items-center justify-center hover:bg-primary/20 transition-all text-on-surface-variant hover:text-primary border border-outline-variant/20">
+<span class="material-symbols-outlined">chevron_right</span>
+</button>
+<button class="w-10 h-10 rounded-xl bg-primary text-on-primary-container font-bold shadow-lg shadow-primary/20">۱</button>
+<button class="w-10 h-10 rounded-xl glass-panel flex items-center justify-center hover:bg-primary/20 transition-all text-on-surface-variant hover:text-primary border border-outline-variant/20">۲</button>
+<button class="w-10 h-10 rounded-xl glass-panel flex items-center justify-center hover:bg-primary/20 transition-all text-on-surface-variant hover:text-primary border border-outline-variant/20">۳</button>
+<span class="text-on-surface-variant">...</span>
+<button class="w-10 h-10 rounded-xl glass-panel flex items-center justify-center hover:bg-primary/20 transition-all text-on-surface-variant hover:text-primary border border-outline-variant/20">۴۵</button>
+<button class="w-10 h-10 rounded-xl glass-panel flex items-center justify-center hover:bg-primary/20 transition-all text-on-surface-variant hover:text-primary border border-outline-variant/20">
+<span class="material-symbols-outlined">chevron_left</span>
+</button>
+</div>
+</main>
+</div>
+<!-- Footer -->
+<footer class="bg-surface-container-lowest dark:bg-surface-container-lowest border-t border-outline-variant/10 w-full py-12 px-gutter flex flex-col md:flex-row-reverse justify-between items-center gap-8">
+<div class="flex flex-col items-center md:items-end gap-2">
+<h4 class="font-headline-lg-mobile text-headline-lg-mobile font-bold text-primary">موی‌هاب</h4>
+<p class="font-body-md text-body-md text-on-surface-variant text-center md:text-right max-w-md">مرجع تخصصی نقد، بررسی و آرشیو هوشمند فیلم و سریال‌های برتر جهان با جامعه‌ای پویا از سینماگران.</p>
+</div>
+<div class="flex flex-col items-center gap-6">
+<div class="flex flex-row-reverse gap-8">
+<a class="font-label-sm text-label-sm text-on-surface-variant hover:text-surface-bright hover:underline decoration-primary" href="#">درباره ما</a>
+<a class="font-label-sm text-label-sm text-on-surface-variant hover:text-surface-bright hover:underline decoration-primary" href="#">تماس با ما</a>
+<a class="font-label-sm text-label-sm text-on-surface-variant hover:text-surface-bright hover:underline decoration-primary" href="#">قوانین</a>
+<a class="font-label-sm text-label-sm text-on-surface-variant hover:text-surface-bright hover:underline decoration-primary" href="#">تبلیغات</a>
+</div>
+<div class="flex gap-4">
+<button class="w-10 h-10 rounded-full glass-panel border border-outline-variant/20 flex items-center justify-center text-on-surface-variant hover:text-primary transition-all">
+<span class="material-symbols-outlined text-[20px]">public</span>
+</button>
+<button class="w-10 h-10 rounded-full glass-panel border border-outline-variant/20 flex items-center justify-center text-on-surface-variant hover:text-primary transition-all">
+<span class="material-symbols-outlined text-[20px]">share</span>
+</button>
+<button class="w-10 h-10 rounded-full glass-panel border border-outline-variant/20 flex items-center justify-center text-on-surface-variant hover:text-primary transition-all">
+<span class="material-symbols-outlined text-[20px]">movie_filter</span>
+</button>
+</div>
+</div>
+<div class="text-on-surface-variant text-[12px] opacity-60">
+            © ۱۴۰۲ موی‌هاب. تمامی حقوق محفوظ است.
+        </div>
+</footer>
+<!-- FAB for Filter on Mobile -->
+<button class="lg:hidden fixed bottom-8 left-8 w-14 h-14 bg-primary text-on-primary-container rounded-full shadow-2xl flex items-center justify-center z-50">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">tune</span>
+</button>
+<script>
+        // Simple Interaction logic for dropdowns or filters
+        document.querySelectorAll('select').forEach(select => {
+            select.addEventListener('change', (e) => {
+                console.log('Filter changed:', e.target.value);
+                // In a real app, this would trigger a data fetch
+            });
+        });
+
+        // Search bar interaction
+        const searchInput = document.querySelector('input[type="text"]');
+        searchInput.addEventListener('focus', () => {
+            searchInput.parentElement.classList.add('w-80');
+        });
+        searchInput.addEventListener('blur', () => {
+            if(searchInput.value === '') searchInput.parentElement.classList.remove('w-80');
+        });
+    </script>
+</body></html>

@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+
+<html class="dark" dir="rtl" lang="fa"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=beVietnamPro:wght@100..900&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "surface-container-lowest": "#0a0f12",
+                    "surface-bright": "#353a3d",
+                    "on-tertiary": "#283044",
+                    "tertiary-fixed": "#dae2fd",
+                    "secondary-fixed": "#f0dbff",
+                    "error-container": "#93000a",
+                    "primary-fixed-dim": "#2fd9f4",
+                    "on-secondary-fixed-variant": "#6800b4",
+                    "on-tertiary-fixed-variant": "#3f465c",
+                    "on-secondary-container": "#dfbcff",
+                    "surface": "#0f1417",
+                    "outline": "#859397",
+                    "inverse-on-surface": "#2c3134",
+                    "on-secondary": "#490080",
+                    "surface-container-highest": "#313539",
+                    "surface-variant": "#313539",
+                    "on-primary-fixed-variant": "#004e5a",
+                    "surface-tint": "#2fd9f4",
+                    "primary-container": "#22d3ee",
+                    "on-error-container": "#ffdad6",
+                    "on-primary-container": "#005763",
+                    "on-primary-fixed": "#001f25",
+                    "primary": "#8aebff",
+                    "on-primary": "#00363e",
+                    "secondary": "#ddb8ff",
+                    "outline-variant": "#3c494c",
+                    "on-background": "#dfe3e7",
+                    "on-error": "#690005",
+                    "tertiary-fixed-dim": "#bec6e0",
+                    "tertiary": "#d5dcf6",
+                    "on-tertiary-container": "#474e64",
+                    "surface-container-low": "#171c1f",
+                    "surface-container-high": "#262b2e",
+                    "on-surface": "#dfe3e7",
+                    "surface-dim": "#0f1417",
+                    "tertiary-container": "#b9c0da",
+                    "primary-fixed": "#a2eeff",
+                    "inverse-primary": "#006877",
+                    "secondary-fixed-dim": "#ddb8ff",
+                    "surface-container": "#1b2023",
+                    "background": "#0f1417",
+                    "secondary-container": "#7c03d3",
+                    "error": "#ffb4ab",
+                    "inverse-surface": "#dfe3e7",
+                    "on-secondary-fixed": "#2c0051",
+                    "on-tertiary-fixed": "#131b2e",
+                    "on-surface-variant": "#bbc9cd"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "md": "1.5rem",
+                    "gutter": "24px",
+                    "xs": "0.5rem",
+                    "base": "4px",
+                    "sm": "1rem",
+                    "container-max": "1280px",
+                    "lg": "2.5rem",
+                    "xl": "4rem"
+            },
+            "fontFamily": {
+                    "headline-xl": ["beVietnamPro"],
+                    "label-sm": ["beVietnamPro"],
+                    "body-lg": ["beVietnamPro"],
+                    "title-md": ["beVietnamPro"],
+                    "headline-lg-mobile": ["beVietnamPro"],
+                    "body-md": ["beVietnamPro"],
+                    "headline-lg": ["beVietnamPro"]
+            },
+            "fontSize": {
+                    "headline-xl": ["40px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "800"}],
+                    "label-sm": ["14px", {"lineHeight": "20px", "fontWeight": "500"}],
+                    "body-lg": ["18px", {"lineHeight": "30px", "fontWeight": "400"}],
+                    "title-md": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                    "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "700"}],
+                    "body-md": ["16px", {"lineHeight": "26px", "fontWeight": "400"}],
+                    "headline-lg": ["32px", {"lineHeight": "44px", "fontWeight": "700"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body {
+            background-color: #0a0f12;
+            color: #dfe3e7;
+            font-family: 'beVietnamPro', sans-serif;
+        }
+        .glass-panel {
+            background: rgba(23, 28, 31, 0.8);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        .neon-glow:hover {
+            box-shadow: 0 0 15px rgba(47, 217, 244, 0.4);
+        }
+        .primary-gradient {
+            background: linear-gradient(135deg, #7c03d3 0%, #22d3ee 100%);
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background min-h-screen">
+<!-- TopNavBar -->
+<nav class="bg-surface/80 backdrop-blur-md dark:bg-surface/80 flex flex-row-reverse justify-between items-center w-full px-gutter py-4 sticky top-0 z-50 border-b border-outline-variant/20 shadow-xl">
+<div class="flex items-center gap-6">
+<h1 class="font-headline-lg text-headline-lg font-black bg-gradient-to-r from-secondary-container to-primary-container bg-clip-text text-transparent">موی‌هاب</h1>
+<div class="hidden md:flex flex-row-reverse items-center gap-8">
+<a class="text-primary border-b-2 border-primary-container pb-1 font-label-sm text-label-sm" href="#">خانه</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors font-label-sm text-label-sm" href="#">فیلم‌ها</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors font-label-sm text-label-sm" href="#">بازیگران</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors font-label-sm text-label-sm" href="#">لیست‌ها</a>
+</div>
+</div>
+<div class="flex flex-row-reverse items-center gap-4">
+<!-- Search Bar -->
+<div class="relative group hidden sm:block">
+<input class="bg-surface-container-lowest border-none rounded-full py-2 pr-10 pl-4 w-64 focus:ring-2 focus:ring-primary-container transition-all text-right text-sm" placeholder="جستجوی فیلم، هنرمند..." type="text"/>
+<span class="material-symbols-outlined absolute right-3 top-1/2 -translate-y-1/2 text-on-surface-variant">search</span>
+</div>
+<!-- Actions -->
+<button class="p-2 rounded-full hover:bg-surface-variant/50 transition-all duration-300">
+<span class="material-symbols-outlined text-on-surface-variant">notifications</span>
+</button>
+<div class="h-10 w-10 rounded-full overflow-hidden border-2 border-primary-container">
+<img alt="User Avatar" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCm5dZMvljOur1F4y8FlhR1QxtRESnr71r7TnZm0ZEo7H0Lld5ROQEaAlmo86cVnMymitkBX-5tDXIyeOZAqxtZ4bwLdjQywjPFxyAj5QM16NPEjjYk2ugPtM2OraTsvJZn6sESXAHSGf24kV-mRMlkT95QaD1M15lhwyYELWvww6PxejkH-W_iu32BAIHIYPNGUy8iNQSJul1MjT1RecIUivbxJJV1cMtDznlNFg9ruY8z63VSrwqkafFTMwBagOP8NrrVyEfIs9We"/>
+</div>
+</div>
+</nav>
+<main class="max-w-container-max mx-auto grid grid-cols-1 md:grid-cols-12 gap-gutter px-gutter py-8">
+<!-- Right Sidebar (Profile Summary) -->
+<aside class="hidden md:block md:col-span-3 order-1 md:order-2">
+<div class="glass-panel rounded-xl p-6 sticky top-24">
+<div class="flex flex-col items-center text-center">
+<div class="h-24 w-24 rounded-full border-4 border-secondary-container mb-4 overflow-hidden">
+<img alt="Profile" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAGS0kmErD16fepuY3d6kam82uZjODeZ6a7tiBZ-fJVsCAfnwUrEvR9U60pA8Lm2FqegCdMvP_GgRhPYafTYUj745-S0yHMi5VB6BdYMSKjXnuKLvKoZncIWW8-2eZLdLDoDCJIwURkOqdcUY3LxkP2Exf6AA4z16f2a7QNKiTIGnbLWjfgmKMB9iK9sPN639buODmAxsg62afEPP_FdR3Gt1EfzyA3niwhaOy07ixNnLTD6krJQbSG1P5w8VSlpFwsy0c1Ennd-QDe"/>
+</div>
+<h2 class="font-title-md text-title-md text-on-surface">سارا علوی</h2>
+<p class="text-on-surface-variant font-label-sm text-label-sm mb-6">منتقد فیلم و علاقه‌مند به سینمای کلاسیک</p>
+<div class="grid grid-cols-3 w-full gap-2 border-t border-outline-variant/20 pt-6">
+<div class="text-center">
+<span class="block font-bold text-primary">۱۲۸</span>
+<span class="text-xs text-on-surface-variant">فیلم‌ها</span>
+</div>
+<div class="text-center border-x border-outline-variant/20">
+<span class="block font-bold text-primary">۴۵</span>
+<span class="text-xs text-on-surface-variant">لیست‌ها</span>
+</div>
+<div class="text-center">
+<span class="block font-bold text-primary">۱.۲k</span>
+<span class="text-xs text-on-surface-variant">دنبال‌کننده</span>
+</div>
+</div>
+</div>
+<div class="mt-8">
+<h3 class="font-label-sm text-label-sm text-on-surface-variant mb-4 px-2">ژانرهای محبوب</h3>
+<div class="flex flex-wrap gap-2">
+<span class="bg-surface-variant/30 text-primary px-3 py-1 rounded-full text-xs border border-primary/20">درام</span>
+<span class="bg-surface-variant/30 text-primary px-3 py-1 rounded-full text-xs border border-primary/20">علمی تخیلی</span>
+<span class="bg-surface-variant/30 text-primary px-3 py-1 rounded-full text-xs border border-primary/20">معمایی</span>
+</div>
+</div>
+</div>
+</aside>
+<!-- Center Feed (Timeline) -->
+<section class="md:col-span-9 lg:col-span-6 order-2 md:order-1 flex flex-col gap-6">
+<!-- Update Status -->
+<div class="glass-panel rounded-xl p-4 flex gap-4">
+<div class="h-12 w-12 rounded-full overflow-hidden shrink-0">
+<img alt="User" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC7L-Y-v8KGrhHuO3GYkYNyyFvjCmtdVh4wD0D1k8T_1Jw5O5jfcrqrtKMVB56S0TQnLpwXrtS5SkfB06adkByyGdIB8Lor3EOeJhdaNVJKRAiz4Nl8yvfe10OByc4tGJZXoLARhoc2oiO5Gmig1CDCJY5CJIB3rFywera1W73phG_8EqhDZdgSUTOBy2Yvxkna15JxtWZtmpdozHcTCXAEEpUqTqrbp6U0VgcT6rhts5uFERZZcm-Brx576QC86R8S9v2vKMJPLcFs"/>
+</div>
+<div class="flex-grow">
+<textarea class="w-full bg-surface-container-lowest border-none rounded-lg p-3 text-right text-sm focus:ring-2 focus:ring-primary-container h-24 resize-none" placeholder="امروز چی دیدی؟ نقدت رو بنویس..."></textarea>
+<div class="flex justify-between items-center mt-3">
+<div class="flex gap-2">
+<button class="p-2 hover:bg-surface-variant/50 rounded-lg text-on-surface-variant transition-all">
+<span class="material-symbols-outlined">movie</span>
+</button>
+<button class="p-2 hover:bg-surface-variant/50 rounded-lg text-on-surface-variant transition-all">
+<span class="material-symbols-outlined">star</span>
+</button>
+<button class="p-2 hover:bg-surface-variant/50 rounded-lg text-on-surface-variant transition-all">
+<span class="material-symbols-outlined">image</span>
+</button>
+</div>
+<button class="primary-gradient text-on-primary-container font-label-sm text-label-sm px-6 py-2 rounded-full font-bold neon-glow transition-all">انتشار</button>
+</div>
+</div>
+</div>
+<!-- Feed Items -->
+<!-- Activity Item 1 -->
+<div class="glass-panel rounded-xl overflow-hidden animate-fade-in group">
+<div class="p-4 flex gap-4">
+<div class="h-12 w-12 rounded-full overflow-hidden shrink-0 border border-primary/30">
+<img alt="User" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAMzwuui6BoIV7a02A-pCg_GzuFGwGSjfmJ-bn6qNEGQOoQZ21JIvG5gPCtB3n91ZNNyEEH_4fKMKQr1iyb--JMP70HNT__IY3OLLfvjgO2lUrWCLUUWFneJ4yJOn4E2GUCZaGKcQaDrw-IQHh1USGnXYIWTen7rcZddcGzgLcKRyMUkQWd_NmOuRQrDqakboPTliYkPvwFOVPMSNHGJbs1dZegnlsFLJplH7Lg5BoyCHqKAlua3Ni7r_XLSvnwBFzUj3RSS_ZM8gT4"/>
+</div>
+<div class="flex-grow">
+<div class="flex justify-between items-start">
+<div>
+<span class="font-bold text-on-surface">سینا</span>
+<span class="text-on-surface-variant text-sm mr-1">به فیلم <span class="text-primary font-bold">Inception</span> ۵ ستاره داد</span>
+</div>
+<span class="text-xs text-on-surface-variant">۱۰ دقیقه پیش</span>
+</div>
+<div class="mt-4 flex gap-4 bg-surface-container-lowest/50 p-3 rounded-lg border border-outline-variant/10">
+<img alt="Movie Poster" class="h-28 w-20 object-cover rounded shadow-lg" data-alt="Cinematic movie poster for Inception featuring a symbolic spinning top on a sleek glass surface with architectural cityscapes bending in the background. The color palette is dominated by cool blues, cyans, and deep blacks. The lighting is dramatic and high-contrast, creating an immersive sci-fi atmosphere that fits a premium movie social network aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDb6w9NwoULicJhvNiiAsDNcD5CM38mHxVN-9lG1DIE_FVTKlIL2pUj9RXcF0WgGkWz7F8_96nps0hP1J9yHDk5YtmX9b-LCifqjIWU7YSqQR5ai2fHWlym96qbfuMAEwSv_-ngPdXBBjW0fRItjwyvuU5gAXTzINz3O0WoAlC9EXH-UOIL8k_8C_GlwrqDIQOAoHoWnQX7qStwmjE-EvW0RZUidIeqGCr-T0U09YsM18hIFr5sHEHRY83et3Fl7klUjggoQQiuGPM6"/>
+<div class="flex flex-col justify-center">
+<div class="flex text-primary mb-2">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+</div>
+<p class="text-sm text-on-surface-variant italic">"دوباره دیدمش و هنوز هم با همون قدرت مغز آدم رو منفجر می‌کنه. شاهکار نولان!"</p>
+</div>
+</div>
+<div class="flex items-center gap-6 mt-4 pt-4 border-t border-outline-variant/10">
+<button class="flex items-center gap-2 text-on-surface-variant hover:text-primary transition-all group/btn">
+<span class="material-symbols-outlined text-[20px] group-hover/btn:scale-110 transition-transform">favorite</span>
+<span class="text-sm">۲۴</span>
+</button>
+<button class="flex items-center gap-2 text-on-surface-variant hover:text-secondary transition-all group/btn">
+<span class="material-symbols-outlined text-[20px] group-hover/btn:scale-110 transition-transform">mode_comment</span>
+<span class="text-sm">۸</span>
+</button>
+<button class="flex items-center gap-2 text-on-surface-variant hover:text-on-surface transition-all mr-auto">
+<span class="material-symbols-outlined text-[20px]">share</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Activity Item 2 -->
+<div class="glass-panel rounded-xl overflow-hidden">
+<div class="p-4 flex gap-4">
+<div class="h-12 w-12 rounded-full overflow-hidden shrink-0 border border-secondary/30">
+<img alt="User" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC0mPwUDlzXJocoATzuG6OXbb8JFcpD0z9z69Ov7Ptr5JYATxoqx93Kt0arDTDN9ddonjP5KlGLIzdru7u2DS8vhcHFjUkd2AYvS1P5CG7LQPZ-A896YiIF6wDoJ9H3p7_WZp4s3mJT1gdrALXl2jz0VyWHRLekm-bHj-QfgJ70Zro-6wP9UNE_7SAda2F1phKzl0LQxYMdKSkLDaw1IqjEMgZOtV-zQRipzfAchL7eb1YmhPA21sFB-8rr3OEGJrv1ejbYsfZuclkC"/>
+</div>
+<div class="flex-grow">
+<div class="flex justify-between items-start">
+<div>
+<span class="font-bold text-on-surface">علی</span>
+<span class="text-on-surface-variant text-sm mr-1">یک نقد جدید برای فیلم <span class="text-secondary font-bold">Interstellar</span> نوشت</span>
+</div>
+<span class="text-xs text-on-surface-variant">۲ ساعت پیش</span>
+</div>
+<div class="mt-3 relative">
+<p class="text-on-surface body-md line-clamp-3 leading-relaxed">
+                                تماشای این فیلم در سال ۲۰۲۴ هنوز هم همون حس ترس و امید رو به آدم منتقل می‌کنه. موسیقی هانس زیمر روح فیلمه و کارگردانی نولان در اوج خودش قرار داره. رابطه پدر و دختری هسته اصلی این درام علمی تخیلیه که...
+                            </p>
+<button class="text-primary text-xs font-bold mt-2 hover:underline">ادامه نقد...</button>
+</div>
+<div class="flex items-center gap-6 mt-4 pt-4 border-t border-outline-variant/10">
+<button class="flex items-center gap-2 text-on-surface-variant hover:text-primary transition-all">
+<span class="material-symbols-outlined text-[20px]">favorite</span>
+<span class="text-sm">۴۲</span>
+</button>
+<button class="flex items-center gap-2 text-on-surface-variant hover:text-secondary transition-all">
+<span class="material-symbols-outlined text-[20px]">mode_comment</span>
+<span class="text-sm">۱۵</span>
+</button>
+<button class="flex items-center gap-2 text-on-surface-variant hover:text-on-surface transition-all mr-auto">
+<span class="material-symbols-outlined text-[20px]">share</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+<!-- More Items Button -->
+<button class="w-full py-4 glass-panel rounded-xl text-on-surface-variant hover:text-primary transition-all flex items-center justify-center gap-2">
+<span>نمایش فعالیت‌های بیشتر</span>
+<span class="material-symbols-outlined">expand_more</span>
+</button>
+</section>
+<!-- Left Sidebar (Trending/Suggestions) -->
+<aside class="hidden lg:block lg:col-span-3 order-3">
+<div class="flex flex-col gap-6 sticky top-24">
+<!-- Trending Movies -->
+<div class="glass-panel rounded-xl p-4">
+<h3 class="font-title-md text-title-md text-on-surface mb-4 flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">trending_up</span>
+                        ترندهای هفته
+                    </h3>
+<div class="flex flex-col gap-4">
+<div class="flex items-center gap-3 hover:bg-surface-variant/30 p-2 rounded-lg transition-all cursor-pointer">
+<span class="text-outline font-black text-xl italic opacity-50 w-6">۱</span>
+<div class="flex-grow">
+<h4 class="text-sm font-bold">Oppenheimer</h4>
+<p class="text-xs text-on-surface-variant">۱.۲k نقد امروز</p>
+</div>
+</div>
+<div class="flex items-center gap-3 hover:bg-surface-variant/30 p-2 rounded-lg transition-all cursor-pointer">
+<span class="text-outline font-black text-xl italic opacity-50 w-6">۲</span>
+<div class="flex-grow">
+<h4 class="text-sm font-bold">Dune: Part Two</h4>
+<p class="text-xs text-on-surface-variant">۸۵۰ فعالیت</p>
+</div>
+</div>
+<div class="flex items-center gap-3 hover:bg-surface-variant/30 p-2 rounded-lg transition-all cursor-pointer">
+<span class="text-outline font-black text-xl italic opacity-50 w-6">۳</span>
+<div class="flex-grow">
+<h4 class="text-sm font-bold">Poor Things</h4>
+<p class="text-xs text-on-surface-variant">۵۲۰ نقد</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Who to Follow -->
+<div class="glass-panel rounded-xl p-4">
+<h3 class="font-title-md text-title-md text-on-surface mb-4">پیشنهاد دنبال کردن</h3>
+<div class="flex flex-col gap-4">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<img alt="Suggested" class="h-10 w-10 rounded-full border border-outline-variant/30" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDubQeuBUaMwaXEGYpcstCKLIjIVJhw7vzd7IWIYuT6ATOxsCl2VuO7vMujqwXpl1OQCtjc_w2H0z5WCoy7lJsvy9Q3zGeCMIGaT4DrylkuPiGc61kjc6tiVupIttP1Cm5vRRofVN5ygNcKqXmTwh224IxtD3jdbf834lhp46D0GP6wY4LsxPvvWZEKdrWBP8jr0Sr_LDOKsfRF_lcNt8vjPfDRuxPqytp5n2Kwb2Fx9fbPFKc94voOvNDGEeQdvuerfzws0TNXWe9s"/>
+<div>
+<h4 class="text-sm font-bold">آریا نظری</h4>
+<p class="text-[10px] text-on-surface-variant">کارگردان مستقل</p>
+</div>
+</div>
+<button class="bg-primary/10 text-primary border border-primary/20 px-3 py-1 rounded-full text-xs hover:bg-primary hover:text-on-primary transition-all">فالو</button>
+</div>
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<img alt="Suggested" class="h-10 w-10 rounded-full border border-outline-variant/30" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA6_h-0Ote9YnMwlRGxQ1Y4m0W6jhtzsFmWp7SZ75rCfkzB8tnfeEPddiG0dRG0C4ah6GK1ViR1hgE1cEmJOPWd10tNrVx3AMHoSjMY9Sv7rGv67A8HC05ZLPKD_uGlOuZzOKoLYJsfWOOqJofaCaGYsCcvXot6s9o-A4MGgscXWQtQ6qR4YPKAj98sgfQdnICPORXIfN8OtBzfBcMsBSWRTQp7QuzrASRSN8bRhqTNkj3EdQ9nr_Khr2cXYTtrIRKrCX5yorf7N2wd"/>
+<div>
+<h4 class="text-sm font-bold">ندا راد</h4>
+<p class="text-[10px] text-on-surface-variant">عاشق فیلم‌های ترسناک</p>
+</div>
+</div>
+<button class="bg-primary/10 text-primary border border-primary/20 px-3 py-1 rounded-full text-xs hover:bg-primary hover:text-on-primary transition-all">فالو</button>
+</div>
+</div>
+</div>
+<footer class="px-4 text-[10px] text-on-surface-variant flex flex-wrap gap-x-4 gap-y-2">
+<a class="hover:text-primary transition-all" href="#">درباره ما</a>
+<a class="hover:text-primary transition-all" href="#">قوانین</a>
+<a class="hover:text-primary transition-all" href="#">تبلیغات</a>
+<a class="hover:text-primary transition-all" href="#">حریم خصوصی</a>
+<span>© ۱۴۰۲ موی‌هاب</span>
+</footer>
+</div>
+</aside>
+</main>
+<!-- Mobile Bottom Navigation -->
+<nav class="md:hidden fixed bottom-0 left-0 right-0 glass-panel border-t border-outline-variant/10 z-50 flex justify-around items-center py-3">
+<button class="flex flex-col items-center gap-1 text-primary">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">home</span>
+<span class="text-[10px]">خانه</span>
+</button>
+<button class="flex flex-col items-center gap-1 text-on-surface-variant hover:text-primary">
+<span class="material-symbols-outlined">movie</span>
+<span class="text-[10px]">فیلم‌ها</span>
+</button>
+<button class="flex flex-col items-center gap-1 text-on-surface-variant hover:text-primary">
+<span class="material-symbols-outlined">person</span>
+<span class="text-[10px]">بازیگران</span>
+</button>
+<button class="flex flex-col items-center gap-1 text-on-surface-variant hover:text-primary">
+<span class="material-symbols-outlined">list_alt</span>
+<span class="text-[10px]">لیست‌ها</span>
+</button>
+</nav>
+<script>
+        // Micro-interactions and effects
+        document.querySelectorAll('button').forEach(button => {
+            button.addEventListener('mousedown', () => {
+                button.style.transform = 'scale(0.95)';
+            });
+            button.addEventListener('mouseup', () => {
+                button.style.transform = 'scale(1)';
+            });
+            button.addEventListener('mouseleave', () => {
+                button.style.transform = 'scale(1)';
+            });
+        });
+
+        // Search highlight effect
+        const searchInput = document.querySelector('input[type="text"]');
+        searchInput.addEventListener('focus', () => {
+            searchInput.parentElement.classList.add('scale-105');
+        });
+        searchInput.addEventListener('blur', () => {
+            searchInput.parentElement.classList.remove('scale-105');
+        });
+    </script>
+</body></html>

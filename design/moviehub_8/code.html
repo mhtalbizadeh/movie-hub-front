@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+
+<html class="dark" dir="rtl" lang="fa"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "surface-container-lowest": "#0a0f12",
+                    "surface-bright": "#353a3d",
+                    "on-tertiary": "#283044",
+                    "tertiary-fixed": "#dae2fd",
+                    "secondary-fixed": "#f0dbff",
+                    "error-container": "#93000a",
+                    "primary-fixed-dim": "#2fd9f4",
+                    "on-secondary-fixed-variant": "#6800b4",
+                    "on-tertiary-fixed-variant": "#3f465c",
+                    "on-secondary-container": "#dfbcff",
+                    "surface": "#0f1417",
+                    "outline": "#859397",
+                    "inverse-on-surface": "#2c3134",
+                    "on-secondary": "#490080",
+                    "surface-container-highest": "#313539",
+                    "surface-variant": "#313539",
+                    "on-primary-fixed-variant": "#004e5a",
+                    "surface-tint": "#2fd9f4",
+                    "primary-container": "#22d3ee",
+                    "on-error-container": "#ffdad6",
+                    "on-primary-container": "#005763",
+                    "on-primary-fixed": "#001f25",
+                    "primary": "#8aebff",
+                    "on-primary": "#00363e",
+                    "secondary": "#ddb8ff",
+                    "outline-variant": "#3c494c",
+                    "on-background": "#dfe3e7",
+                    "on-error": "#690005",
+                    "tertiary-fixed-dim": "#bec6e0",
+                    "tertiary": "#d5dcf6",
+                    "on-tertiary-container": "#474e64",
+                    "surface-container-low": "#171c1f",
+                    "surface-container-high": "#262b2e",
+                    "on-surface": "#dfe3e7",
+                    "surface-dim": "#0f1417",
+                    "tertiary-container": "#b9c0da",
+                    "primary-fixed": "#a2eeff",
+                    "inverse-primary": "#006877",
+                    "secondary-fixed-dim": "#ddb8ff",
+                    "surface-container": "#1b2023",
+                    "background": "#0f1417",
+                    "secondary-container": "#7c03d3",
+                    "error": "#ffb4ab",
+                    "inverse-surface": "#dfe3e7",
+                    "on-secondary-fixed": "#2c0051",
+                    "on-tertiary-fixed": "#131b2e",
+                    "on-surface-variant": "#bbc9cd"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "md": "1.5rem",
+                    "gutter": "24px",
+                    "xs": "0.5rem",
+                    "base": "4px",
+                    "sm": "1rem",
+                    "container-max": "1280px",
+                    "lg": "2.5rem",
+                    "xl": "4rem"
+            },
+            "fontFamily": {
+                    "headline-xl": ["Vazirmatn", "sans-serif"],
+                    "label-sm": ["Vazirmatn", "sans-serif"],
+                    "body-lg": ["Vazirmatn", "sans-serif"],
+                    "title-md": ["Vazirmatn", "sans-serif"],
+                    "headline-lg-mobile": ["Vazirmatn", "sans-serif"],
+                    "body-md": ["Vazirmatn", "sans-serif"],
+                    "headline-lg": ["Vazirmatn", "sans-serif"]
+            },
+            "fontSize": {
+                    "headline-xl": ["40px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "800"}],
+                    "label-sm": ["14px", {"lineHeight": "20px", "fontWeight": "500"}],
+                    "body-lg": ["18px", {"lineHeight": "30px", "fontWeight": "400"}],
+                    "title-md": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                    "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "700"}],
+                    "body-md": ["16px", {"lineHeight": "26px", "fontWeight": "400"}],
+                    "headline-lg": ["32px", {"lineHeight": "44px", "fontWeight": "700"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        @import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@100;400;700;900&display=swap');
+        
+        body {
+            background-color: #0f1417;
+            color: #dfe3e7;
+            font-family: 'Vazirmatn', sans-serif;
+            overflow-x: hidden;
+        }
+
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+        }
+
+        .glass-panel {
+            background: rgba(23, 28, 31, 0.8);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .actor-card:hover .glow-effect {
+            opacity: 1;
+        }
+
+        .glow-effect {
+            box-shadow: 0 0 25px rgba(47, 217, 244, 0.2);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0a0f12;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #3c494c;
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #8aebff;
+        }
+    </style>
+</head>
+<body class="dark">
+<!-- TopNavBar -->
+<nav class="flex flex-row-reverse justify-between items-center w-full px-gutter py-4 sticky top-0 z-50 bg-surface/80 backdrop-blur-md dark:bg-surface/80 border-b border-outline-variant/20 shadow-xl">
+<div class="flex items-center gap-6">
+<span class="font-headline-lg text-headline-lg font-black bg-gradient-to-r from-secondary-container to-primary-container bg-clip-text text-transparent">موی‌هاب</span>
+<div class="hidden md:flex flex-row-reverse gap-8">
+<a class="text-on-surface-variant hover:text-primary transition-colors font-label-sm text-label-sm" href="#">خانه</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors font-label-sm text-label-sm" href="#">فیلم‌ها</a>
+<a class="text-primary border-b-2 border-primary-container pb-1 font-label-sm text-label-sm" href="#">بازیگران</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors font-label-sm text-label-sm" href="#">لیست‌ها</a>
+</div>
+</div>
+<div class="flex flex-row-reverse items-center gap-4">
+<div class="relative group">
+<input class="bg-surface-container-highest border-none rounded-full px-10 py-2 text-on-surface w-64 focus:ring-2 focus:ring-primary-container transition-all font-body-md text-body-md" placeholder="جستجوی هنرمندان..." type="text"/>
+<span class="material-symbols-outlined absolute right-3 top-2.5 text-outline">search</span>
+</div>
+<button class="p-2 rounded-full hover:bg-surface-variant/50 transition-all duration-300 text-primary">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<div class="w-10 h-10 rounded-full border-2 border-primary overflow-hidden cursor-pointer hover:scale-105 transition-transform">
+<img alt="User Avatar" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAwwv0NWDoBChEiEgJJDKittnoQ4xTDMNmW0nJqWG2uTNuy3fnGz-muJPYaK23TnqJI9tmXGo3pzNXKbfUoi8ly8zYAMnPk58XbK00xKi9MHypt_uim-eiwatdRFoWKZXs1yd6qEY0GhVZ4r0d4ZiikXvvqf-0gbo3gS04TZ8GtEVPgu3FNqnWh6XKAQnIxE8SUXxTN49HVebG7W4IbwFuy2EeNlGUotngzSCmDO1Yn4shxyUpFpa6m4Wvc2anyYQGqsj0OnDwTiife"/>
+</div>
+</div>
+</nav>
+<div class="flex flex-row-reverse min-h-screen">
+<!-- SideNavBar -->
+<aside class="fixed right-0 top-0 h-full flex flex-col z-40 bg-surface-container-low/90 backdrop-blur-xl dark:bg-surface-container-low/90 w-64 border-l border-outline-variant/20 shadow-2xl hidden lg:flex pt-24">
+<div class="flex flex-col gap-2 px-4">
+<a class="flex flex-row-reverse items-center gap-3 text-on-surface-variant p-3 hover:bg-surface-variant/30 transition-all rounded-xl hover:translate-x-[-4px]" href="#">
+<span class="material-symbols-outlined">home</span>
+<span class="font-label-sm text-label-sm">خانه</span>
+</a>
+<a class="flex flex-row-reverse items-center gap-3 text-on-surface-variant p-3 hover:bg-surface-variant/30 transition-all rounded-xl hover:translate-x-[-4px]" href="#">
+<span class="material-symbols-outlined">movie</span>
+<span class="font-label-sm text-label-sm">فیلم‌ها</span>
+</a>
+<a class="flex flex-row-reverse items-center gap-3 bg-secondary-container/20 text-primary border-r-4 border-primary p-3 rounded-l-xl" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">person</span>
+<span class="font-label-sm text-label-sm">بازیگران</span>
+</a>
+<a class="flex flex-row-reverse items-center gap-3 text-on-surface-variant p-3 hover:bg-surface-variant/30 transition-all rounded-xl hover:translate-x-[-4px]" href="#">
+<span class="material-symbols-outlined">list_alt</span>
+<span class="font-label-sm text-label-sm">لیست‌ها</span>
+</a>
+</div>
+<div class="mt-auto p-6">
+<div class="glass-panel p-4 rounded-xl border border-primary/20">
+<p class="font-title-md text-title-md text-primary mb-2">اشتراک ویژه</p>
+<p class="font-label-sm text-label-sm text-on-surface-variant mb-4">دسترسی نامحدود به آرشیو نقدها و بیوگرافی‌ها</p>
+<button class="w-full py-2 bg-gradient-to-r from-secondary-container to-primary-container text-on-primary-container rounded-lg font-bold hover:brightness-110 transition-all">خرید اشتراک</button>
+</div>
+</div>
+</aside>
+<!-- Main Content -->
+<main class="flex-1 lg:mr-64 px-gutter py-8 overflow-y-auto">
+<!-- Hero Header -->
+<header class="mb-12">
+<h1 class="font-headline-xl text-headline-xl text-primary mb-2">کاوش در دنیای هنرمندان</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl">بیوگرافی، کارنامه هنری و آخرین اخبار مربوط به ستاره‌های مورد علاقه خود را در یک نگاه دنبال کنید.</p>
+</header>
+<!-- Filters Section -->
+<section class="flex flex-row-reverse flex-wrap gap-4 mb-10">
+<button class="px-6 py-2 rounded-full bg-primary-container text-on-primary-container font-label-sm text-label-sm">همه هنرمندان</button>
+<button class="px-6 py-2 rounded-full glass-panel text-on-surface-variant hover:text-primary transition-colors font-label-sm text-label-sm">بازیگران زن</button>
+<button class="px-6 py-2 rounded-full glass-panel text-on-surface-variant hover:text-primary transition-colors font-label-sm text-label-sm">بازیگران مرد</button>
+<button class="px-6 py-2 rounded-full glass-panel text-on-surface-variant hover:text-primary transition-colors font-label-sm text-label-sm">کارگردانان</button>
+<button class="px-6 py-2 rounded-full glass-panel text-on-surface-variant hover:text-primary transition-colors font-label-sm text-label-sm">ترند هفته</button>
+<div class="mr-auto flex items-center gap-2 text-outline">
+<span class="font-label-sm text-label-sm">مرتب‌سازی:</span>
+<select class="bg-transparent border-none text-primary font-bold focus:ring-0 cursor-pointer">
+<option>محبوب‌ترین‌ها</option>
+<option>جدیدترین‌ها</option>
+<option>الفبا</option>
+</select>
+</div>
+</section>
+<!-- Actors Grid -->
+<div class="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-4 2xl:grid-cols-5 gap-8">
+<!-- Actor Card 1 -->
+<div class="actor-card group relative">
+<div class="relative aspect-[3/4] rounded-2xl overflow-hidden glass-panel border border-outline-variant/30 transition-all duration-500 group-hover:-translate-y-2 glow-effect">
+<img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" data-alt="A cinematic portrait of a middle-aged Persian male actor with sharp features and a sophisticated expression. The lighting is dramatic, high-contrast, with deep shadows and cyan highlights reflecting the dark theater aesthetic. He wears a premium dark suit against a blurred architectural background of a modern cinema foyer." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDo2--uqlPw7a-1Zc-ZtK3dymW4FSz1Ov91ci0krnwFeeu64kKvgr2W_zJVDCfkseKJmBKqU3EC9j0iFxnSFTKm-GmRutQZMg9sgCjIzsoD28sxwOQKv3cfIR1QztVo6xBxQzMeUOpKav_bk4h-AugznAtNPmXcKwKavbG10UwA2JdWlpTbJX-9vkCuE7KaI1vjCLZSXXRVWtfS5cdn_FwSpfI3untjcZUTVGiqXTxWNqedfwFHcyJz1Ml5Y0kgzVDlRRu22NDWF8q8"/>
+<div class="absolute inset-0 bg-gradient-to-t from-surface-container-lowest via-transparent to-transparent opacity-80"></div>
+<div class="absolute bottom-0 right-0 left-0 p-6 flex flex-col items-start text-right">
+<span class="bg-primary/20 text-primary text-[10px] px-2 py-0.5 rounded-full mb-2 border border-primary/30">بازیگر / کارگردان</span>
+<h3 class="font-headline-lg-mobile text-headline-lg-mobile text-on-surface mb-1">نوید محمدزاده</h3>
+<p class="font-label-sm text-label-sm text-outline-variant">۴۲ فیلم در موی‌هاب</p>
+</div>
+</div>
+</div>
+<!-- Actor Card 2 -->
+<div class="actor-card group relative">
+<div class="relative aspect-[3/4] rounded-2xl overflow-hidden glass-panel border border-outline-variant/30 transition-all duration-500 group-hover:-translate-y-2 glow-effect">
+<img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" data-alt="A stunning professional headshot of a renowned female Persian actress with graceful features and expressive dark eyes. The mood is elegant and cinematic, set in a darkened studio with soft purple and teal neon rim lighting. She has a serene yet powerful gaze, wearing a contemporary minimalist outfit." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCwWeup4Kb6UQIEukfXxzGBiTXMU26TOvRAvgBab9NYGONN3Ykq2whY9gG7t-1MLYbMAkuxh9NJMOETIe5q51W4HKhgCbe_xUAoqLDMrjLT5C2kLGTsd56xpX5J4UgseAaOAxQZRxUpQDlnWGEGlfrtsU-Ay-8z58yjp-zSyNv0prZIdPHroCAsd1915zdm87gCRtAPxz-u5-9ddN6qzs1svYWecW21wmRRwNE__TZjV8JxCPMISP11lRkdvzQ0ij4oqyl9MkVh7b4T"/>
+<div class="absolute inset-0 bg-gradient-to-t from-surface-container-lowest via-transparent to-transparent opacity-80"></div>
+<div class="absolute bottom-0 right-0 left-0 p-6 flex flex-col items-start text-right">
+<span class="bg-secondary/20 text-secondary text-[10px] px-2 py-0.5 rounded-full mb-2 border border-secondary/30">بازیگر اصلی</span>
+<h3 class="font-headline-lg-mobile text-headline-lg-mobile text-on-surface mb-1">ترانه علیدوستی</h3>
+<p class="font-label-sm text-label-sm text-outline-variant">۲۸ فیلم در موی‌هاب</p>
+</div>
+</div>
+</div>
+<!-- Actor Card 3 -->
+<div class="actor-card group relative">
+<div class="relative aspect-[3/4] rounded-2xl overflow-hidden glass-panel border border-outline-variant/30 transition-all duration-500 group-hover:-translate-y-2 glow-effect">
+<img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" data-alt="A portrait of a legendary male filmmaker with graying hair and a visionary look. He is captured in a thoughtful moment, holding a classic viewfinder. The aesthetic is film-noir inspired with deep slate backgrounds and sharp, brilliant white highlights. The mood is reverent and premium, suitable for a cinematic social network." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBZBTCgoLqfNs6iiKVLNDhjpf0kMLytNEbgoJiYZJrTcQJenQtOeSysR3UMmLzZCgCPTglHJLEBYMkR8xj5GmFfbGZjf4foKy5-PXpy7t5ZcyHzmGiaPIDwRnNK9rps7A_vWn8FvdJvaJCca94BqDpq2SwQnlfIDUvlV8Q7qUhs1TG0SW2b_Dt6S73P8TKgKFpulObXN4dr-_8wW4-ebPqwJMDBrlKcLqHPPYuCK_W_gVZZ5FbSXNX3q5leRtDXV1mTsvcx__EWa00R"/>
+<div class="absolute inset-0 bg-gradient-to-t from-surface-container-lowest via-transparent to-transparent opacity-80"></div>
+<div class="absolute bottom-0 right-0 left-0 p-6 flex flex-col items-start text-right">
+<span class="bg-primary/20 text-primary text-[10px] px-2 py-0.5 rounded-full mb-2 border border-primary/30">کارگردان / تدوین‌گر</span>
+<h3 class="font-headline-lg-mobile text-headline-lg-mobile text-on-surface mb-1">اصغر فرهادی</h3>
+<p class="font-label-sm text-label-sm text-outline-variant">۱۵ اثر در موی‌هاب</p>
+</div>
+</div>
+</div>
+<!-- Actor Card 4 -->
+<div class="actor-card group relative">
+<div class="relative aspect-[3/4] rounded-2xl overflow-hidden glass-panel border border-outline-variant/30 transition-all duration-500 group-hover:-translate-y-2 glow-effect">
+<img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" data-alt="Close-up artistic portrait of a young rising star actress in the Persian cinema scene. She has vibrant, modern style with dramatic makeup that glows under neon cyan and purple light. The background features blurred movie posters and digital interfaces, creating a tech-forward and exciting cinematic atmosphere." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBao9uBzjLne6N5dgOj1pNJwn2WoIAy-6cGPvtJ3tAZp6OYvx0Rshy39eT8DCyzoblUjyrljUdbFwJvewgjwGqLCT78gq63w4tvDtK_Z7b6IeZt4TuG5bb1vm8u8U0WWu8yWpMavM3R-TiwnhzsT8AieDyhRU1di88Y9X-QfEGDsL_g14FjGLO1xTMn2gUhtvw2c4S_jdyt6dWD1jc_Lq-AG03HRA_EeGCN7nAJhSOINZMzNoifIKzWxxyV4HDq3wSazXeS0Ut08fS7"/>
+<div class="absolute inset-0 bg-gradient-to-t from-surface-container-lowest via-transparent to-transparent opacity-80"></div>
+<div class="absolute bottom-0 right-0 left-0 p-6 flex flex-col items-start text-right">
+<span class="bg-secondary/20 text-secondary text-[10px] px-2 py-0.5 rounded-full mb-2 border border-secondary/30">ستاره نوظهور</span>
+<h3 class="font-headline-lg-mobile text-headline-lg-mobile text-on-surface mb-1">الناز شاکردوست</h3>
+<p class="font-label-sm text-label-sm text-outline-variant">۳۴ فیلم در موی‌هاب</p>
+</div>
+</div>
+</div>
+<!-- Actor Card 5 -->
+<div class="actor-card group relative">
+<div class="relative aspect-[3/4] rounded-2xl overflow-hidden glass-panel border border-outline-variant/30 transition-all duration-500 group-hover:-translate-y-2 glow-effect">
+<img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" data-alt="Cinematic headshot of a distinguished male character actor with a strong beard and intense eyes. He is lit by a single dramatic light source, creating a 'theatrical stage' effect. The palette is dominated by deep blacks and rich teals. He exudes wisdom and professional experience in the film industry." src="https://lh3.googleusercontent.com/aida-public/AB6AXuARiGzQTbiBojGGR5WO7E8qcqeuixWqZh6vg9UUgXTayiPScYdGMaP1NIuCs_oZbgLNplyJyCxEWMIdfllQUaDo_3Fgq3v6MzGSUSTO3pVuj5-O_0txlxU7qRmjwEGw8a4LfXRuMr8Rr4YZxC2TC1E5W-weAbIwwdL-cO7rMx30jvY_iQbiJOzGT731_1maGuqRX5DC5Ut_8zpGP-Eew812rKe9UVMkAd5KS_txwDV89D92moMcRALCyZADns_PtwXpx9Y1Kp-TQNXg"/>
+<div class="absolute inset-0 bg-gradient-to-t from-surface-container-lowest via-transparent to-transparent opacity-80"></div>
+<div class="absolute bottom-0 right-0 left-0 p-6 flex flex-col items-start text-right">
+<span class="bg-primary/20 text-primary text-[10px] px-2 py-0.5 rounded-full mb-2 border border-primary/30">بازیگر نقش مکمل</span>
+<h3 class="font-headline-lg-mobile text-headline-lg-mobile text-on-surface mb-1">هومن سیدی</h3>
+<p class="font-label-sm text-label-sm text-outline-variant">۲۲ فیلم در موی‌هاب</p>
+</div>
+</div>
+</div>
+<!-- Actor Card 6 -->
+<div class="actor-card group relative">
+<div class="relative aspect-[3/4] rounded-2xl overflow-hidden glass-panel border border-outline-variant/30 transition-all duration-500 group-hover:-translate-y-2 glow-effect">
+<img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" data-alt="Portrait of a versatile female actor with a bold fashion sense, posed in a futuristic movie theater lobby. The lighting is a mix of natural soft light and vibrant artificial neon accents in cyan and magenta. She has a confident, engaging smile, looking directly at the viewer with an inviting aura." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAVkSPuCY03FKf9-mcp__RwHNhm4cGSyCx6cMzUH4_xZ6xXIOzvNEDNLDkDDtbKSFWzMjm-DncAbE2iy1XVS289GUWiLyFO0D9-zngcKlOuUkbw-LZXVdAL5lsIxOOk_3lCQQX7HRvKRxj7Fg8iowsKpX_LSLLBcVlgcUPRs9GC26GD_CWUmM6F2dcWAeHejOk7q1htCmGxIAgrVy_7Otx-BPl1XuPZgY6GVV4AiOG3ISUwqHYjqEycWGztpXcPNl30jeCHyTk0m1NY"/>
+<div class="absolute inset-0 bg-gradient-to-t from-surface-container-lowest via-transparent to-transparent opacity-80"></div>
+<div class="absolute bottom-0 right-0 left-0 p-6 flex flex-col items-start text-right">
+<span class="bg-secondary/20 text-secondary text-[10px] px-2 py-0.5 rounded-full mb-2 border border-secondary/30">بازیگر برتر</span>
+<h3 class="font-headline-lg-mobile text-headline-lg-mobile text-on-surface mb-1">لیلا حاتمی</h3>
+<p class="font-label-sm text-label-sm text-outline-variant">۳۱ فیلم در موی‌هاب</p>
+</div>
+</div>
+</div>
+<!-- Actor Card 7 -->
+<div class="actor-card group relative">
+<div class="relative aspect-[3/4] rounded-2xl overflow-hidden glass-panel border border-outline-variant/30 transition-all duration-500 group-hover:-translate-y-2 glow-effect">
+<img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" data-alt="High-end studio portrait of a charismatic male actor with a modern urban style. The lighting uses soft-box techniques to create a premium, clean look against a dark gray backdrop. He has an approachable and friendly expression, ideal for a social movie discovery platform targeting Persian cinephiles." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAYgP98WVZVA5sHGB5x7QzOmQVDS9WS8z0MIe0EinoUsEsbGBkTSIQ6hHrQjNO15qHR1ng67T0DdTdBXtrHZFMNwHk6YSd38Nds5ul2B4cU_a-E07Q2gQsWsuWFZ3_Hnx7oWid1-6xJh3o6dmYNMsKNLSb2HH1GGkLi92zoTUgwinepz9mwixgffn5ajaVmio_3_CrKsxIRML0Z5r83L5Nt609gcVpJkUHl_G_Lje-ATRRiH3b1fZP0_VV9yyt5-YVMhL1lV7X0wbzA"/>
+<div class="absolute inset-0 bg-gradient-to-t from-surface-container-lowest via-transparent to-transparent opacity-80"></div>
+<div class="absolute bottom-0 right-0 left-0 p-6 flex flex-col items-start text-right">
+<span class="bg-primary/20 text-primary text-[10px] px-2 py-0.5 rounded-full mb-2 border border-primary/30">بازیگر کمدی</span>
+<h3 class="font-headline-lg-mobile text-headline-lg-mobile text-on-surface mb-1">پیمان معادی</h3>
+<p class="font-label-sm text-label-sm text-outline-variant">۱۹ فیلم در موی‌هاب</p>
+</div>
+</div>
+</div>
+<!-- Actor Card 8 -->
+<div class="actor-card group relative">
+<div class="relative aspect-[3/4] rounded-2xl overflow-hidden glass-panel border border-outline-variant/30 transition-all duration-500 group-hover:-translate-y-2 glow-effect">
+<img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" data-alt="An artistic cinematic profile shot of a talented female screenwriter and actress. The shot is side-lit, revealing elegant contours and a thoughtful gaze towards a digital interface glowing with movie metadata. The color story is Slate-950 background with glowing Cyan-400 highlights, creating a tech-forward look." src="https://lh3.googleusercontent.com/aida-public/AB6AXuD4j5xDDlCYh-_IezzEIFA-E1qOWqGf5puYSiI9u9UXZsxnpW9YlcmTEPJ42tnhQ4gGBz7YxSI3NezCdhbUM2ivyX4gC9zcENzhbmd4t20nLmqwLjnir02tvyTwRGoHn-zPIbm8YJxDjoXx2PCAcV2WgdGmfTTLKwmdIwvjkfu2IgIwwlUAQG4a0AyI4cyUuKby6oui6UE-4g39c4uvfwmXgjzLdy_qGH-kc_ODmt6zhJhkoex-12ZWMuDKHDq48bq4CsL-f_jfW1pi"/>
+<div class="absolute inset-0 bg-gradient-to-t from-surface-container-lowest via-transparent to-transparent opacity-80"></div>
+<div class="absolute bottom-0 right-0 left-0 p-6 flex flex-col items-start text-right">
+<span class="bg-secondary/20 text-secondary text-[10px] px-2 py-0.5 rounded-full mb-2 border border-secondary/30">هنرمند چندوجهی</span>
+<h3 class="font-headline-lg-mobile text-headline-lg-mobile text-on-surface mb-1">باران کوثری</h3>
+<p class="font-label-sm text-label-sm text-outline-variant">۲۵ فیلم در موی‌هاب</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Pagination/Load More -->
+<div class="mt-16 flex justify-center">
+<button class="px-10 py-4 glass-panel border border-primary/40 rounded-2xl font-headline-lg-mobile text-headline-lg-mobile text-primary hover:bg-primary/10 transition-all group">
+                    مشاهده هنرمندان بیشتر
+                    <span class="material-symbols-outlined align-middle mr-2 group-hover:translate-y-1 transition-transform">expand_more</span>
+</button>
+</div>
+</main>
+</div>
+<!-- Footer -->
+<footer class="w-full py-12 px-gutter flex flex-col md:flex-row-reverse justify-between items-center gap-8 bg-surface-container-lowest dark:bg-surface-container-lowest border-t border-outline-variant/10">
+<div class="flex flex-col items-center md:items-end gap-2">
+<span class="font-headline-lg-mobile text-headline-lg-mobile font-bold text-primary">موی‌هاب</span>
+<p class="font-label-sm text-label-sm text-on-surface-variant">© ۱۴۰۲ موی‌هاب. تمامی حقوق محفوظ است.</p>
+</div>
+<div class="flex flex-row-reverse gap-8 flex-wrap justify-center">
+<a class="font-label-sm text-label-sm text-on-surface-variant hover:text-surface-bright hover:underline decoration-primary" href="#">درباره ما</a>
+<a class="font-label-sm text-label-sm text-on-surface-variant hover:text-surface-bright hover:underline decoration-primary" href="#">تماس با ما</a>
+<a class="font-label-sm text-label-sm text-on-surface-variant hover:text-surface-bright hover:underline decoration-primary" href="#">قوانین</a>
+<a class="font-label-sm text-label-sm text-on-surface-variant hover:text-surface-bright hover:underline decoration-primary" href="#">تبلیغات</a>
+</div>
+<div class="flex gap-4">
+<a class="text-outline-variant hover:text-primary transition-colors" href="#">
+<svg class="w-6 h-6 fill-current" viewbox="0 0 24 24"><path d="M24 4.557c-.883.392-1.832.656-2.828.775 1.017-.609 1.798-1.574 2.165-2.724-.951.564-2.005.974-3.127 1.195-.897-.957-2.178-1.555-3.594-1.555-3.179 0-5.515 2.966-4.797 6.045-4.091-.205-7.719-2.165-10.148-5.144-1.29 2.213-.669 5.108 1.523 6.574-.806-.026-1.566-.247-2.229-.616-.054 2.281 1.581 4.415 3.949 4.89-.693.188-1.452.232-2.224.084.626 1.956 2.444 3.379 4.6 3.419-2.07 1.623-4.678 2.348-7.29 2.04 2.179 1.397 4.768 2.212 7.548 2.212 9.142 0 14.307-7.721 13.995-14.646.962-.695 1.797-1.562 2.457-2.549z"></path></svg>
+</a>
+<a class="text-outline-variant hover:text-primary transition-colors" href="#">
+<svg class="w-6 h-6 fill-current" viewbox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.058-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"></path></svg>
+</a>
+</div>
+</footer>
+<!-- BottomNavBar (Mobile only) -->
+<div class="md:hidden fixed bottom-0 left-0 right-0 h-16 bg-surface-container-low/90 backdrop-blur-xl border-t border-outline-variant/20 flex flex-row-reverse justify-around items-center z-50">
+<a class="flex flex-col items-center text-on-surface-variant gap-1" href="#">
+<span class="material-symbols-outlined">home</span>
+<span class="text-[10px]">خانه</span>
+</a>
+<a class="flex flex-col items-center text-on-surface-variant gap-1" href="#">
+<span class="material-symbols-outlined">movie</span>
+<span class="text-[10px]">فیلم‌ها</span>
+</a>
+<a class="flex flex-col items-center text-primary gap-1" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">person</span>
+<span class="text-[10px]">بازیگران</span>
+</a>
+<a class="flex flex-col items-center text-on-surface-variant gap-1" href="#">
+<span class="material-symbols-outlined">list_alt</span>
+<span class="text-[10px]">لیست‌ها</span>
+</a>
+</div>
+<script>
+        // Micro-interactions for glassmorphism panels
+        document.querySelectorAll('.actor-card').forEach(card => {
+            card.addEventListener('mouseenter', () => {
+                card.style.zIndex = '10';
+            });
+            card.addEventListener('mouseleave', () => {
+                card.style.zIndex = '1';
+            });
+        });
+
+        // Search bar focus effect
+        const searchInput = document.querySelector('input[type="text"]');
+        searchInput.addEventListener('focus', () => {
+            searchInput.parentElement.classList.add('scale-105');
+        });
+        searchInput.addEventListener('blur', () => {
+            searchInput.parentElement.classList.remove('scale-105');
+        });
+    </script>
+</body></html>
